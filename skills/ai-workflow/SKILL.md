@@ -41,7 +41,7 @@ The session's own model and thinking level stay the user's choice: route the wor
 
 ## Cross-review before merge
 
-A PR a Claude or Gemini model opens, or is about to open, gets an independent review from Astra at High before it merges; one a GPT model opens gets one from Opus at High. When no Astra model is available, a Gemini PR falls back to Opus 5.5 at High and a Claude PR falls back to Gemini 4 Neon at Extra High (require Neon to verify every claim against the code); blocked if that fallback is also unavailable. The opener's family sets the reviewer, whoever edits the PR later. This overrides the Review code row.
+A PR a Claude or Gemini model opens, or is about to open, gets an independent review from Astra at High before it merges; one a GPT model opens gets one from Opus at High. When no Astra model is available, a Gemini PR falls back to Opus 5.5 at High and a Claude PR falls back to Gemini 4 Neon at Extra High (require Neon to verify every claim against the code); the PR is blocked if that fallback is also unavailable. The opener's family sets the reviewer, whoever edits the PR later. This overrides the Review code row.
 
 Only medium and larger changes need it. A change is **small** when a reader takes in its whole effect at a glance: copy, a typo, a comment, a config value or a few-line fix in one place. New or changed logic, a refactor, a change across several areas, any security, permissions, auth, data-loss or concurrency risk, and any change you are unsure about count as medium or larger. A small PR is ready once the author reports high confidence on its head commit, backed by the evidence step 3 asks for, and its description says the cross-review was skipped as a small change.
 
