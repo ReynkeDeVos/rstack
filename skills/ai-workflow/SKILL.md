@@ -57,6 +57,8 @@ Thinking levels map to effort values: Low `low`, Medium `medium`, High `high`, E
 
 Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through `delegate_task`, since it applies the thinking level for every model. The IDs come from `orchestrator_capabilities`; recheck there if a call is rejected. If a listed model is missing, rejected, or out of quota, switch to the newest version of the same model not yet tried in this handoff (Sol to Sol, Opus to Opus, never Sol to Astra or Luna) that `orchestrator_capabilities` lists, and tell the user in chat. If none is left, use the fallback in that model's note or Cross-review above and tell the user in chat, or report the handoff as blocked; a cross-family review never chains into the opener's own family. Outside T3 Code, the Claude aliases below already pick the newest version, and `~/.codex/models_cache.json` lists the GPT versions.
 
+When running in Antigravity or `agy`, route Claude models through Claude (`claudeAgent` via `delegate_task` in T3 Code; `claude -p` outside it) in preference to the Anthropic models exposed via Antigravity/`agy` (including native subagents or swarms). Fall back to an Anthropic model via Antigravity/`agy` only when `claudeAgent` or `claude` is unavailable, missing that model, or out of quota (check `agy models` outside T3 Code; on T3 Code's `antigravity`, pass `thought_level`, capped at `"high"`), tell the user in chat, and fall back to another model family only if that is unavailable too.
+
 | Model | `target.providerInstanceId` | `target.model` | `target.options` |
 | --- | --- | --- | --- |
 | Gemini 4 Neon | `antigravity` | `gemini-4-neon` | `{"thought_level":"xhigh"}`; `"high"` for High rows, `"medium"` for Medium fallback |
@@ -68,11 +70,11 @@ Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through
 
 Elsewhere:
 
-| Model | From Claude Code | From Codex |
-| --- | --- | --- |
-| Gemini 4 Neon | `agy --model gemini-4-neon-xhigh -p "<prompt>"` (`--model` before `-p`); `gemini-4-neon-high` for High rows, `gemini-4-neon-medium` for Medium fallback | the same `agy` command |
-| Opus 5.5 | Agent tool, `model: "opus"`, `effort: "high"`, not a `fork` (forks ignore the model) | `claude -p --model opus --effort high "<prompt>"` |
-| Fable 5.2 | Agent tool, `model: "fable"`, `effort: "high"`, not a `fork` | `claude -p --model fable --effort high "<prompt>"` |
-| GPT-6.2 Astra | `codex exec -m gpt-6.2-astra -c model_reasoning_effort=high "<prompt>"` | `spawn_agent` with `model: "gpt-6.2-astra"`, `reasoning_effort: "high"` and `fork_turns: "none"` (full-history forks take no overrides); without those fields, the `codex exec` command |
-| GPT-6.2 Sol | `codex exec -m gpt-6.2-sol -c model_reasoning_effort=high "<prompt>"` | as GPT-6.2 Astra, with `model: "gpt-6.2-sol"` |
-| Haiku 5.5 | Agent tool, `model: "haiku"`, `effort: "medium"`, not a `fork` | `claude -p --model haiku --effort medium "<prompt>"` |
+| Model | From Claude Code | From Codex | From Antigravity (`agy`) |
+| --- | --- | --- | --- |
+| Gemini 4 Neon | `agy --model gemini-4-neon-xhigh -p "<prompt>"` (`--model` before `-p`); `gemini-4-neon-high` for High rows, `gemini-4-neon-medium` for Medium fallback | the same `agy` command | the same `agy` command |
+| Opus 5.5 | Agent tool, `model: "opus"`, `effort: "high"`, not a `fork` (forks ignore the model) | `claude -p --model opus --effort high "<prompt>"` | the same `claude -p` command |
+| Fable 5.2 | Agent tool, `model: "fable"`, `effort: "high"`, not a `fork` | `claude -p --model fable --effort high "<prompt>"` | the same `claude -p` command |
+| GPT-6.2 Astra | `codex exec -m gpt-6.2-astra -c model_reasoning_effort=high "<prompt>"` | `spawn_agent` with `model: "gpt-6.2-astra"`, `reasoning_effort: "high"` and `fork_turns: "none"` (full-history forks take no overrides); without those fields, the `codex exec` command | the same `codex exec` command |
+| GPT-6.2 Sol | `codex exec -m gpt-6.2-sol -c model_reasoning_effort=high "<prompt>"` | as GPT-6.2 Astra, with `model: "gpt-6.2-sol"` | the same `codex exec` command |
+| Haiku 5.5 | Agent tool, `model: "haiku"`, `effort: "medium"`, not a `fork` | `claude -p --model haiku --effort medium "<prompt>"` | the same `claude -p` command |
