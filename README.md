@@ -68,6 +68,16 @@ description: "Ponytail lazy senior dev mode (full level)"
 
 @[Ponytail](~/.gemini/config/plugins/ponytail/AGENTS.md)
 EOF
+
+# Writing style always-on rule for Antigravity
+cat <<'EOF' > ~/.gemini/config/rules/writing-style.md
+---
+trigger: always_on
+description: "Avoid em-dashes in Antigravity output"
+---
+
+Avoid em-dashes (—) in replies, docs, comments, and PR descriptions.
+EOF
 ```
 
 In T3 Code, symlink `AGENTS.md`, `plugins`, `rules`, and `skills` inside `~/.t3/userdata/providers/antigravity/<hash>/config/` to `~/.gemini/config/` so T3 Code shares the same Antigravity setup.
