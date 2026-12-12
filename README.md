@@ -92,4 +92,4 @@ agy plugin install https://github.com/DietrichGebert/ponytail
 aubx --package impeccable@latest impeccable update --scope=global --yes
 ```
 
-`docs/how-to-write-skills.md` covers how Codex and Claude Code load skills. The `ai-workflow` routes come from `docs/model-guide.md`, and the first seven rows also appear in `portfolio-next/src/content/portfolio.ts`. Keep all three in sync. The skill carries only the rules; the guide keeps the sources. Every update names the newest version of each model (Sol, Astra, Opus, Fable, Haiku, Sonnet, Neon), even one no video has tested; a version never jumps to a different model name.
+`docs/how-to-write-skills.md` covers how Codex and Claude Code load skills. The `ai-workflow` routes come from `docs/model-guide.md`, and the first eight rows also appear in `portfolio-next/src/content/portfolio.ts`. Keep all three in sync. The skill carries only the rules; the guide keeps the sources. Every update names the newest version of each model (Sol, Astra, Opus, Fable, Haiku, Sonnet, Neon), even one no video has tested; a version never jumps to a different model name.
