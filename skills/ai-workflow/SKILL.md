@@ -11,20 +11,21 @@ Use this table for recommendations and handoffs. Set the model and thinking leve
 | --- | --- | --- | --- |
 | Investigate & debug | Root causes, regressions, repros and architecture | GPT-6.3 Astra | High |
 | Build & implement | Features, fixes, refactors, migrations and ports | GPT-6.3 Astra | High |
-| Write for people | Plans, proposals and feature write-ups | GPT-6.3 Astra | High |
+| Write for people | Plans, product concepts, proposals and feature write-ups | GPT-6.3 Astra | High |
 | Review code | Independent cross-family review | Opus 5.5 (Gemini/GPT work); Gemini 4 Neon (Claude work) | High for Opus; Extra High for Neon |
 | Explore visual design | Websites, UI, SVGs, visualizers, animation and 3D | GPT-6.3 Astra | High |
 | Get unstuck | Stalled work, unresolved judgment calls and decisions that keep circling | Fable 5.2 | High |
 | Bulk analysis | Classify or pattern-match across many files or a large data set | Haiku 5.5 | Medium |
 | Optimize & reduce | Performance tuning, benchmark targets and large code reductions | Gemini 4 Neon | Extra High |
-| Sustained work | Requested autonomous execution or monitoring with a time budget, including render queues | GPT-6.3 Astra | Persistent if supported, otherwise High |
+| Write skills & docs | Skills, agent instructions, system prompts, technical documentation and how-tos | Gemini 4 Neon | High |
+| Sustained work | Explicitly requested sustained execution or monitoring with a concrete deadline or time budget, including render queues | GPT-6.3 Astra | Persistent if supported, otherwise High |
 | Search & gather | Bounded lookups and side tasks for a lead | Opus 5.5 | Medium |
 | Use a computer | Routine browser and computer tasks | GPT-6.2 Sol | Medium; High for difficult dependencies |
 | Heavy computer use | Especially demanding computer tasks | GPT-6.3 Astra | High |
 
-- **Astra** handles everyday engineering from diagnosis through implementation and verification. For ambiguous plans, surface the decisions that would change the design. For open-ended visuals, explore distinct directions, refine the strongest using specific feedback and inspect the rendered result. Check timing, character motion and contact in animations. Use an applicable design skill when available.
-- **Long Astra runs** can lose focus. For sustained autonomous work, use the requested time budget, goal and checkable milestones. Choose Persistent when the harness supports it. An ordinary port stays on High. Keep detailed experiments separate and bring decisions back to the main thread. Require the necessary tools and keep the budget on fallback models too. Stop at completion or the agreed limit and report what was verified and what remains.
-- **Neon** pursues measurable improvements longer. Give it a stopping criterion, the behavior to preserve and, for optimization, the exact benchmark. Recommend `/goal` for long runs. Run unrelated work separately and feed findings back from a separate review thread. Give it the path to any required skill and tell it to read the file. Require measured or `file:line` evidence for claims about the code. It can accept speculative feedback too readily, so enforce the review limits below.
+- **Astra** handles diagnosis through verification. For ambiguous plans, surface decisions that would change the design. Use an applicable design skill when available. For open-ended visuals, compare distinct directions (try 3–5 for a small exploration) and refine one. Use narrated recordings as feedback when supplied and supported. Inspect the render, including timing, motion and contact in animations.
+- **Long runs.** Preserve the goal, constraints, verified results, failed approaches and next step. Recheck them against the request after compaction. Keep experiments separate and return decisions to the lead. For sustained work, specify the deadline with time zone or the duration, checkpoints and stop condition. Require the tools and keep the budget on fallbacks. Stop at completion or the agreed limit and report what was verified and what remains.
+- **Neon** writes instructions for different models. When revising skills, remove obsolete workarounds and check that triggers and safeguards still hold. Give Neon the path to any required skill and tell it to read it. For optimization, specify the exact benchmark, behavior to preserve and stopping point. Recommend `/goal` for long runs. Separate unrelated work, bring back findings from an independent review thread and enforce the review limits below. Require measurements or `file:line` evidence for code claims.
 - **Opus** handles bounded searches and independent reviews of GPT and Gemini work. Use Extra High for investigations requiring many checks, such as replaying a large log corpus. Avoid Low and Max.
 - **Fable** gives a fresh diagnosis or direction when the first approach stalls. Return implementation to the original builder. Verify its claims and run checks on any edits it makes. Reserve Extra High for the hardest problems. Avoid Max, swarms and long audits.
 - **Sol** handles routine computer use. Raise it to Extra High only if High falls short. Both computer-use rows require a target with the necessary tools.
@@ -36,22 +37,23 @@ Use these alternatives for missing models or exhausted quota and tell the user i
 
 | Task | First fallback | If unavailable |
 | --- | --- | --- |
-| Sustained work | Gemini 4 Neon Extra High | Opus 5.5 High |
 | Investigate & debug | Opus 5.5 High | Gemini 4 Neon Extra High with verified claims |
 | Build & implement | Gemini 4 Neon Extra High (High for small edits) | Opus 5.5 High |
 | Write for people | Gemini 4 Neon High | Opus 5.5 High |
 | Explore visual design | Fable 5.2 High with a design skill if available | Opus 5.5 High |
-| Optimize & reduce | GPT-6.3 Astra High | Opus 5.5 High |
 | Get unstuck | Opus 5.5 High unless already stuck on Opus | Gemini 4 Neon Extra High with verified claims |
 | Bulk analysis | Gemini 4 Neon Medium, read-only with file and line snippets | Opus 5.5 Medium |
+| Optimize & reduce | GPT-6.3 Astra High | Opus 5.5 High |
+| Write skills & docs | GPT-6.3 Astra High | Opus 5.5 High |
+| Sustained work | Gemini 4 Neon Extra High | Opus 5.5 High |
 | Search & gather | Gemini 4 Neon High with verified claims | GPT-6.3 Astra High |
 | Routine / heavy computer use | Gemini 4 Neon High / Extra High respectively | Opus 5.5 High |
 
 ## Routing
 
-1. Route each phase by objective. A time budget alone does not override the optimization or review rows. Locating files is Search & gather, diagnosing a regression is Investigate & debug, and driving latency down is Optimize & reduce. An ordinary refactor stays with Build & implement. Classifying hundreds of candidates is Bulk analysis, even if a later step removes code.
-2. Start with the task’s model. When the result depends on judgment and the options keep converging on the same unsatisfactory answer, ask Fable for a different direction.
-3. Brief the builder with the user's original request in their words (not your summary), your own design assumptions marked as assumptions to check rather than facts, the scope, the out-of-scope list, and explicit instructions to push back when a request or review comment would expand scope beyond the intent. When a builder runs its own review loop, put the round cap (3 rounds; 5 for security, permissions, auth, data-loss or concurrency) and the stop-and-escalate rule directly in its brief. Opus also gets: "If you think this is a good idea, do it. Otherwise, suggest something else."
+1. Prefer Astra High to coordinate with the full context. Delegate for specialist expertise, parallel work or independent checks. Avoid passing a straightforward implementation through multiple agents.
+2. Route each phase by objective. A time budget alone never overrides optimization or review. Use Search & gather to locate files, Investigate & debug to explain regressions and Optimize & reduce to lower measured latency. Ordinary refactors and ports stay on Astra High. Classifying hundreds of candidates is bulk analysis even if code removal follows. Ask Fable for a different direction if judgment calls keep yielding the same unsatisfactory answer.
+3. If a small change grows a new service, abstraction or extensive test infrastructure, check whether the original request needs it. Give builders the user's exact words, scope and exclusions. Mark your design assumptions for verification. Ask them to push back on requests or review comments that expand scope. For a builder running its own review loop, include the stop-and-escalate rule and the cap of three rounds (five for security, permissions, auth, data loss or concurrency). Also tell Opus "If you think this is a good idea, do it. Otherwise, suggest something else."
 4. A bulk analysis task names the pattern, the output format and a check; the lead spot-checks a sample before relying on it.
 5. Take the row's thinking level, adjust it by the model's note above, and pass it with the model using the settings below.
 6. A run is stuck when two attempts at the same problem have failed, it keeps circling one decision, or finished work keeps collecting more fixes instead of shipping. Switch the work to the Get unstuck row's model with the problem, the evidence, the diff and what was tried, and ask what actually remains. It answers with a fix, a plan for the original row's model, or "ship it".
@@ -73,9 +75,9 @@ Only medium and larger changes need it. A change is **small** when a reader take
 
 ## Settings
 
-Low maps to `low`, Medium to `medium`, High to `high` and Extra High to `xhigh`. Use the selected level in the examples below. For an agreed Persistent run on Astra, replace `high` with `persistent` where supported. Ultracode is a separate mode toggle.
+Low, Medium, High and Extra High map to `low`, `medium`, `high` and `xhigh`. Apply the selected level to the examples. Use Standard service on Astra High. For eligible sustained runs, replace `high` with `persistent` where supported. It cannot be combined with `ultra`. Ultracode is a separate toggle.
 
-Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through `delegate_task`, since it applies the thinking level for every model. The IDs come from `orchestrator_capabilities`; recheck there if a call is rejected. If a listed model is missing, rejected, or out of quota, switch to the newest eligible version of the same model not yet tried in this handoff (Sol to Sol, Opus to Opus, never Sol to Astra or Luna) that `orchestrator_capabilities` lists, and tell the user in chat. If none is left, use the task fallback or Cross-review above and tell the user in chat, or report the handoff as blocked; a cross-family review never chains into the opener's own family. Outside T3 Code, the Claude aliases below already pick the newest eligible version, and `~/.codex/models_cache.json` lists the GPT versions.
+Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through `delegate_task`, since it applies the thinking level for every model. The IDs come from `orchestrator_capabilities`; recheck there if a call is rejected. If a listed model is missing, rejected, or out of quota, switch to the newest eligible version of the same model not yet tried in this handoff (Sol to Sol, Opus to Opus, never Sol to Astra or Luna) that `orchestrator_capabilities` lists, and tell the user in chat. If none is left, use the task fallback or Cross-review above and tell the user in chat, or report the handoff as blocked; a cross-family review never chains into the opener's own family. Outside T3 Code, the Claude aliases in the [handoff commands](references/cli.md) already pick the newest eligible version, and `~/.codex/models_cache.json` lists the GPT versions.
 
 When running in Antigravity or `agy`, route Claude models through Claude (`claudeAgent` via `delegate_task` in T3 Code; `claude -p` outside it) in preference to the Anthropic models exposed via Antigravity/`agy` (including native subagents or swarms). Fall back to an Anthropic model via Antigravity/`agy` only when `claudeAgent` or `claude` is unavailable, missing that model, or out of quota (check `agy models` outside T3 Code; on T3 Code's `antigravity`, pass `thought_level`, capped at `"high"` for Claude models only), tell the user in chat, and fall back to another model family only if that is unavailable too.
 
@@ -84,17 +86,8 @@ When running in Antigravity or `agy`, route Claude models through Claude (`claud
 | Gemini 4 Neon | `antigravity` | `gemini-4-neon` | `{"thought_level":"xhigh"}`; `"high"` for High rows, `"medium"` for Medium fallback |
 | Opus 5.5 | `claudeAgent` | `claude-opus-5-5` | `{"effort":"high"}` |
 | Fable 5.2 | `claudeAgent` | `claude-fable-5-2` | `{"effort":"high"}` |
-| GPT-6.3 Astra | `codex` | `gpt-6.3-astra` | `{"reasoningEffort":"high"}` |
+| GPT-6.3 Astra | `codex` | `gpt-6.3-astra` | `{"reasoningEffort":"high","serviceTier":"default"}` |
 | GPT-6.2 Sol | `codex` | `gpt-6.2-sol` | `{"reasoningEffort":"medium"}` |
 | Haiku 5.5 | `claudeAgent` | `claude-haiku-5-5` | `{"effort":"medium"}` |
 
-Elsewhere:
-
-| Model | From Claude Code | From Codex | From Antigravity (`agy`) |
-| --- | --- | --- | --- |
-| Gemini 4 Neon | `agy --model gemini-4-neon-xhigh -p "<prompt>"` (`--model` before `-p`); `gemini-4-neon-high` for High rows, `gemini-4-neon-medium` for Medium fallback | the same `agy` command | the same `agy` command |
-| Opus 5.5 | Agent tool, `model: "opus"`, `effort: "high"`, not a `fork` (forks ignore the model) | `claude -p --model opus --effort high "<prompt>"` | the same `claude -p` command |
-| Fable 5.2 | Agent tool, `model: "fable"`, `effort: "high"`, not a `fork` | `claude -p --model fable --effort high "<prompt>"` | the same `claude -p` command |
-| GPT-6.3 Astra | `codex exec -m gpt-6.3-astra -c model_reasoning_effort=high "<prompt>"` | `spawn_agent` with `model: "gpt-6.3-astra"`, `reasoning_effort: "high"` and `fork_turns: "none"` (full-history forks take no overrides); without those fields, the `codex exec` command | the same `codex exec` command |
-| GPT-6.2 Sol | `codex exec -m gpt-6.2-sol -c model_reasoning_effort=medium "<prompt>"` | as GPT-6.3 Astra, with `model: "gpt-6.2-sol"` and `reasoning_effort: "medium"` | the same `codex exec` command |
-| Haiku 5.5 | Agent tool, `model: "haiku"`, `effort: "medium"`, not a `fork` | `claude -p --model haiku --effort medium "<prompt>"` | the same `claude -p` command |
+Outside T3 Code, read the [handoff commands](references/cli.md) for your harness before delegating.
