@@ -23,7 +23,7 @@ The default is a report. Edit files only when the user asks for the changes; the
   (cd "$A" && <pm> install --frozen-lockfile)
   ```
 
-  Check for external symlinks before install, since the package manager adds its own store links. Replace each listed link with a copy of its target inside `$A` or skip checks that write through it. Leave the original unchanged.
+  Builds can write through symlinks into the original. Check for external links before installation adds package store links. Replace each listed link with a copy of its target inside `$A` or skip checks that write through it. Read and search the original freely, leaving it unchanged.
 - Temporary tools live in their own `mktemp -d` folder, outside both the project and the copy.
 - Use the package manager the lockfile names, through the project's own scripts where they exist.
 - Keep packages that guard a boundary: runtime validation (`zod`, `valibot`, `yup`, `joi`), auth, crypto, sanitizing, parsing, database and upload handling. Types do not validate input.
@@ -95,7 +95,7 @@ node <skill-dir>/scripts/oxlint-setup.mjs . "$T"   # prints the plugins it chose
 
 - Act on every line in the script's `notes`. In a workspace, lint the root with one `--ignore-pattern` per entry in `rootIgnorePatterns`, then run the setup and oxlint in each child package folder with a fresh toolbox, so every file is linted once under its own package's settings. When Tailwind's entry CSS was not found or is the wrong one, pass it as the third argument and rerun the setup before installing.
 - Add `--ignore-pattern` for generated or vendored folders `.gitignore` does not cover; patterns inside the external config cannot match project files.
-- For `typescript-eslint`, compare its `typescript` peer range with the target. If it blocks the upgrade, run `npx --yes @oxlint/migrate` in the audit copy to draft an equivalent `.oxlintrc.json` as a candidate.
+- For ESLint projects, run `npx --yes @oxlint/migrate` in the audit copy to draft an equivalent `.oxlintrc.json` as a candidate. If the project uses `typescript-eslint`, compare its `typescript` peer range with the target.
 - A `tsconfig-error` in the output means oxlint could not use that config, so type-aware rules said nothing for its files. Report the type-aware check as partial, naming those configs, and keep the diagnostics from the others.
 - oxlint reads only the `<script>` parts of `.vue`, `.svelte` and `.astro` files; their templates get the manual pass in step 6.
 
