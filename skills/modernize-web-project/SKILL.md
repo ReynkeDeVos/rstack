@@ -23,7 +23,7 @@ The default is a report. Edit files only when the user asks for the changes; the
   (cd "$A" && <pm> install --frozen-lockfile)
   ```
 
-  The `find` before the install lists symlinks whose target lies outside the copy; a build writes through them into the original. Replace each with a real copy of its target inside `$A`, or skip the checks that write through it. Run that check before the install, because afterwards the package manager's links into its shared store are expected. Read and search the original freely; it must end exactly as it started.
+  Check for external symlinks before install, since the package manager adds its own store links. Replace each listed link with a copy of its target inside `$A` or skip checks that write through it. Leave the original unchanged.
 - Temporary tools live in their own `mktemp -d` folder, outside both the project and the copy.
 - Use the package manager the lockfile names, through the project's own scripts where they exist.
 - Keep packages that guard a boundary: runtime validation (`zod`, `valibot`, `yup`, `joi`), auth, crypto, sanitizing, parsing, database and upload handling. Types do not validate input.
@@ -43,7 +43,7 @@ npm view typescript version
 
 When a target is newer than Node 26 or TypeScript 7.0, read the release notes in between (Node's notable changes, TypeScript's breaking changes) and use what they add or remove the way you use the reference tables.
 
-Read `README`, `package.json`, every `tsconfig*`, framework and bundler config, CI workflows and deployment config. Take the package manager from the lockfile's file name or the `packageManager` field; the lockfile itself needs no reading. Record the target versions, the runtime floor and where it comes from, the package manager, framework and TypeScript versions, the module type (`"type"`, `.cjs` / `.mjs`), which linter the project uses (ESLint, oxlint, Biome or none), whether it is a workspace with several packages, and the original's `git status --short`.
+Read `README`, `package.json`, every `tsconfig*`, framework and bundler config, CI workflows and deployment config. Take the package manager from the lockfile name or `packageManager` field and skip reading the lockfile. Record the target versions, the runtime floor and its source, the package manager, framework and TypeScript versions, the module type (`"type"`, `.cjs` / `.mjs`), which linter the project uses (ESLint, oxlint, Biome or none), whether it is a multi-package workspace, and the original's `git status --short`.
 
 Done when the target Node and TypeScript versions are known, and the runtime floor is a concrete version with its source named, or the target Node LTS by default.
 
@@ -77,13 +77,13 @@ Done when every listed package has a verdict and its evidence. A package that on
 
 ### 4. Scripts and config
 
-Compare each `package.json` script and tool config with what the target Node, the target TypeScript and the framework provide, using [Scripts](references/dependencies.md#scripts) and [TypeScript 7](references/dependencies.md#typescript-7). Look for watchers and loaders Node replaces, `dotenv` preloads, hard-coded `node_modules/.bin` paths, Babel or webpack config beside Vite, `tsconfig` options the target TypeScript removed, committed build output beside its source, and CommonJS in a project that could be ESM.
+Compare each `package.json` script and tool config against [Scripts](references/dependencies.md#scripts) and [TypeScript 7](references/dependencies.md#typescript-7) for the target Node, TypeScript and framework.
 
 Done when every script and config file is either fine or a finding.
 
 ### 5. Code
 
-Lint the audit copy with oxlint from a temporary toolbox, whatever linter the project has. The bundled script reads the package's dependencies and turns on every oxlint plugin and setting that fits: React and `jsx-a11y` for JSX, Next.js, Vue, Node, Vitest or Jest, type-aware rules for TypeScript, Tailwind v4 canonical classes, plus a set of modern-syntax rules.
+Lint the audit copy with oxlint from a temporary toolbox, whatever linter the project has. The bundled script configures plugins, type-aware rules, Tailwind v4 canonical classes and modern-syntax rules from `package.json` and prints its choices and notes.
 
 ```sh
 T="$(mktemp -d)"
@@ -95,7 +95,7 @@ node <skill-dir>/scripts/oxlint-setup.mjs . "$T"   # prints the plugins it chose
 
 - Act on every line in the script's `notes`. In a workspace, lint the root with one `--ignore-pattern` per entry in `rootIgnorePatterns`, then run the setup and oxlint in each child package folder with a fresh toolbox, so every file is linted once under its own package's settings. When Tailwind's entry CSS was not found or is the wrong one, pass it as the third argument and rerun the setup before installing.
 - Add `--ignore-pattern` for generated or vendored folders `.gitignore` does not cover; patterns inside the external config cannot match project files.
-- A project that uses ESLint also runs its own `lint` script. When that setup includes `typescript-eslint`, compare its `typescript` peer range with the target (in November 2026 it ended below 6.1, which blocks TypeScript 7); `npx --yes @oxlint/migrate`, run in the audit copy, drafts an equivalent `.oxlintrc.json` as the candidate change.
+- For `typescript-eslint`, compare its `typescript` peer range with the target. If it blocks the upgrade, run `npx --yes @oxlint/migrate` in the audit copy to draft an equivalent `.oxlintrc.json` as a candidate.
 - A `tsconfig-error` in the output means oxlint could not use that config, so type-aware rules said nothing for its files. Report the type-aware check as partial, naming those configs, and keep the diagnostics from the others.
 - oxlint reads only the `<script>` parts of `.vue`, `.svelte` and `.astro` files; their templates get the manual pass in step 6.
 
