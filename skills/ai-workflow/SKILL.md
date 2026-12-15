@@ -1,11 +1,13 @@
 ---
 name: ai-workflow
-description: Routes each task to its model and thinking level, and gates merging medium and larger pull requests on a cross-model review. Use when spawning or delegating a subagent, handing off a review, getting unstuck on a hard problem or on work that keeps circling before it ships, opening or merging a pull request, or when asked which model or thinking level to use.
+description: Routes each task to its model and thinking level, and gates merging medium and larger pull requests on a cross-model review. Use when spawning or delegating a subagent, handing off a review, getting unstuck on a hard problem or on work that keeps circling before it ships, opening or merging a pull request, or when asked what to prioritize in the time available or which model or thinking level to use.
 ---
 
 # AI workflow
 
 Use this table for recommendations and handoffs. Set the model and thinking level on each handoff. The user chooses the current session’s model and effort.
+
+When asked what to prioritize, use the available project context to recommend the most useful next action that fits the user’s time. Explain why it comes first. A time limit on a planning question does not authorize a sustained run.
 
 | Task | Covers | Model | Thinking |
 | --- | --- | --- | --- |
@@ -28,7 +30,8 @@ Use this table for recommendations and handoffs. Set the model and thinking leve
 - **Neon** writes instructions for different models. When revising skills, remove obsolete workarounds and check that triggers and safeguards still hold. Give Neon the path to any required skill and tell it to read it. For optimization, specify the exact benchmark, behavior to preserve and stopping point. Recommend `/goal` for long runs. Separate unrelated work, bring back findings from an independent review thread and enforce the review limits below. Require measurements or `file:line` evidence for code claims.
 - **Opus** handles bounded searches and independent reviews of GPT and Gemini work. Use Extra High for investigations requiring many checks, such as replaying a large log corpus. Avoid Low and Max.
 - **Fable** gives a fresh diagnosis or direction when the first approach stalls. Return implementation to the original builder. Verify its claims and run checks on any edits it makes. Reserve Extra High for the hardest problems. Avoid Max, swarms and long audits.
-- **Sol** handles routine computer use. Raise it to Extra High only if High falls short. Both computer-use rows require a target with the necessary tools.
+- **Sol** handles routine computer use. Raise it to Extra High only if High falls short.
+- **Computer use.** Check that the target has the tools the task needs. Screen control alone may require opening a terminal to run commands. On a shared screen, stay in the intended window and pause before switching if the next view could expose private data.
 - **Haiku** labels data with reasoning enabled. It never writes code, decides or gives final review. Low is for simple, checked tasks and High for longer batches.
 
 ## When a model is unavailable

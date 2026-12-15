@@ -1,6 +1,6 @@
 # AI model and thinking-level guide
 
-Updated **13 December 2026** with the [joint Nerd Snipe episode][v16-default]. Choose **GPT-6.3 Astra / High** with Standard service to lead, investigate, build, plan products and design interfaces. Choose **Gemini 4 Neon / High** to write skills, agent instructions and technical documentation. Keep **Neon / Extra High** for performance targets and substantial code reduction. Theo explicitly chose Neon for skills. High for that work is our starting point. [V14, 07:09][v14-default] [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] [V16, 43:44][v16-perf]
+Updated **15 December 2026** with [Theo’s Skydive demo][v17-demo]. Choose **GPT-6.3 Astra / High** with Standard service to lead, investigate, build, plan products and design interfaces. Choose **Gemini 4 Neon / High** to write skills, agent instructions and technical documentation. Keep **Neon / Extra High** for performance targets and substantial code reduction. Theo explicitly chose Neon for skills. High for that work is our starting point. [V14, 07:09][v14-default] [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] [V16, 43:44][v16-perf]
 
 **Separate the author’s judgment from independent review.** Theo trusts Astra’s conclusions after investigation, yet still wants a second model on harder changes. He also saw speculative Astra feedback derail a Neon run. Keep Opus 5.5 / High on GPT and Gemini PRs and Gemini 4 Neon / Extra High on Claude PRs. The [workflow skill](../skills/ai-workflow/SKILL.md) defines the evidence, review limits and fallback order. [V14, 05:36][v14-noise] [V14, 21:55][v14-trust] [V14, 22:18][v14-investigate]
 
@@ -25,7 +25,7 @@ I checked V14–V16 against full English auto-captions and YouTube publication m
 - **Sponsor segments are excluded.** Their endorsements, demonstrations, and product claims do not inform the chooser, tool recommendations, research workflow, or skill handoffs. This applies to earlier videos too.
 - **Inferences stay visible.** When the videos do not establish a winner or a task-specific thinking level, identify the recommendation as a starting hypothesis rather than attributing it to Theo or Ben.
 
-Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13 and V14. Ben Davis supplied V4, V10 and V15. V8 and V16 are joint episodes. The [source table](#source-order-and-what-changed) records publication order.
+Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14 and V17. Ben Davis supplied V4, V10 and V15. V8 and V16 are joint episodes. The [source table](#source-order-and-what-changed) records publication order.
 
 ## Choose by task
 
@@ -96,6 +96,8 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13 and V14. Ben Davis supplied 
 | Difficult analysis, comparing options against several constraints, or synthesizing conflicting evidence | **GPT-6.2 Sol / High**; fallback **Opus 5.5 / High** | Increase effort when the reasoning is difficult, after supplying the necessary evidence. |
 | Open-ended brainstorming or planning with vague goals and many judgment calls | **Fable 5.2 / High** for a wide variety of options; **Opus 5.5 / High** otherwise | V7: Fable gives a better variety of options and challenges the premise; Opus’s options can be too similar. Assess whether the suggestions fit your actual goal. [V7, 36:38][v7-challenge] [V7, 38:34][v7-options] |
 | Current facts or a question requiring external sources | **GPT-6.2 Sol / Medium with browsing/source tools** (**High** for difficult synthesis); fallback **Opus 5.5 / Medium–High** with source tools | Retrieve and cite sources first. A higher thinking level does not supply missing or current information. |
+
+**Choosing what to do next.** Give an agent that knows the project a time limit and ask for a recommendation. For example, “I have 20 minutes before my next meeting. Which open task would unblock the most work, and why?” Recommend work the user can finish in that window. Start a timed run only if the user asks for one. [V17, 10:23][v17-priority]
 
 Keep simple questions at the starting setting. Use Opus High when its judgment is useful; it is not the blanket default for every conversation. General-use suggestions remain distinct from the creators' directly demonstrated coding workflows. V7’s “only Opus and Fable” verdict covers real-world coding; it does not test general chat, so the Sol rows above stay as practical starting points. [V4, 09:08][v4-intent] [V7, 01:09][v7-only-two]
 
@@ -516,13 +518,22 @@ Both prefer GPT-6.3 Astra for most work. Theo still uses Neon for performance an
 - **Media and motion.** Ben supplied narrated playtests and website walkthroughs. He also improved rigging with a headless workflow and previews. Theo found frame-level inspection useful for sound synchronization. Watch the revised movement at speed as well. A smoother run cycle still looked like a jog when the brief called for a sprint. [V16, 26:20][v16-rig] [V16, 38:16][v16-playtest] [V16, 1:01:47][v16-screen] [V16, 1:02:20][v16-timing] [V16, 1:10:00][v16-sprint]
 - **Handoffs.** Make the result and links easy to scan. Separate optional downloads from required next steps. Check screenshots before sharing them, since even blurred provider icons revealed which model Theo had been using. [V16, 14:20][v16-report] [V16, 1:05:23][v16-blur]
 
+### V17 · Theo, This Might Change Computers Forever
+
+Theo tries Skydive in the ChatGPT Mac app live after limited early access. He switches tabs, finds messages with on-screen annotations and moves a Notion card. He sees particular value for people with limited hand mobility but is still deciding how to use it day to day. [V17, 01:07][v17-early] [V17, 03:30][v17-demo] [V17, 04:45][v17-card] [V17, 05:56][v17-access] [V17, 24:35][v17-close]
+
+- **Priorities.** Theo recommends asking a personal agent what would make the best use of the next 20 minutes. His agent already sees his email and business work. He suggests using the screen to triage Discord messages that his agent cannot otherwise reach. He does not test that idea here. [V17, 10:23][v17-priority] [V17, 10:45][v17-discord]
+- **T3 Code.** While investigating how to archive old projects, Theo asks Skydive to send the single word `catchup` to an existing thread, start a separate fleet investigation and return to the original thread. He identifies `catchup` as his own skill. The demo gives neither its instructions nor a verified archive result. [V17, 14:27][v17-projects] [V17, 15:13][v17-threads]
+- **Access and privacy.** Theo learns that running a command would involve opening a terminal. Despite his warning about the livestream, he has to interrupt when Skydive reaches Tailscale and later Messages. Our takeaway is to check tool access and pause before a risky window switch on a shared screen. [V17, 18:20][v17-tools] [V17, 18:52][v17-stream] [V17, 23:08][v17-messages]
+- **Interaction and reliability.** Theo mutes the mic while work continues. He likes silent responses and would prefer a dedicated push-to-talk key with a quick stop gesture. Skydive beats his running-game time but makes a poor tic-tac-toe move. He corrects his initial claim about a separate quota and reports that the demo counted toward his weekly allowance. [V17, 05:38][v17-mute] [V17, 09:40][v17-race] [V17, 13:08][v17-quota] [V17, 20:30][v17-voice] [V17, 21:21][v17-game]
+
 ### Ben’s earlier reported reaction
 
 V2 reports Ben finding Sol more dependable than Astra’s inconsistent behavior. That remains second-hand historical context; V4 supplies his direct, fuller Sol 6.1 review. V14 and V15 address the newer Astra generation. [V2, 11:59][v2-ben] [V4, 19:31][v4-workhorse]
 
 ### Excluded sponsor segments
 
-Your clarification on **2026-10-03** excludes sponsorship from consideration, including earlier videos. These segments contribute no tool, model, harness, or research recommendations: **V1 at 01:32**, **V2 at 01:36**, **V4 from 04:42 to 06:14**, **V5 from 02:16 to 03:40**, **V6 from 01:50 to 03:15**, **V7 from 01:32 to 02:50** (Browserbase and Stagehand), **V8 from 02:07 to 03:29** (General Translation), **18:54 to 20:37** (CodeAF by AgentField) and **44:56 to 47:02** (Paper, including its Sonnet 5.5 demo), **V9 from 02:10 to 03:01** (WorkOS), **V10 from 04:42 to 06:51** (Infisical), **V11 from 01:25 to 03:39** (Blacksmith), **V12 from 01:03 to 02:21** (WorkOS, including the Opus MCP-auth tweet lead-in), **V13 from 01:19 to 02:45** (CodeRabbit), **V14 from 01:34 to 02:39** (WorkOS), **V15 from 04:17 to 06:04** (Firecrawl) and **V16 from 01:54 to 03:26** (Depot) and **32:57 to 34:22** (PostHog). Non-sponsored model experience elsewhere in each video remains eligible. [V1][v1-sponsor] [V2][v2-sponsor] [V4][v4-sponsor] [V5][v5-sponsor] [V6][v6-sponsor] [V7][v7-sponsor] [V8][v8-sponsor] [V9][v9-sponsor] [V10][v10-sponsor] [V11][v11-sponsor] [V12][v12-sponsor] [V13][v13-sponsor] [V14][v14-sponsor] [V15][v15-sponsor] [V16, 01:54][v16-depot] [V16, 32:57][v16-posthog]
+Your clarification on **2026-10-03** excludes sponsorship from consideration, including earlier videos. These segments contribute no tool, model, harness, or research recommendations: **V1 at 01:32**, **V2 at 01:36**, **V4 from 04:42 to 06:14**, **V5 from 02:16 to 03:40**, **V6 from 01:50 to 03:15**, **V7 from 01:32 to 02:50** (Browserbase and Stagehand), **V8 from 02:07 to 03:29** (General Translation), **18:54 to 20:37** (CodeAF by AgentField) and **44:56 to 47:02** (Paper, including its Sonnet 5.5 demo), **V9 from 02:10 to 03:01** (WorkOS), **V10 from 04:42 to 06:51** (Infisical), **V11 from 01:25 to 03:39** (Blacksmith), **V12 from 01:03 to 02:21** (WorkOS, including the Opus MCP-auth tweet lead-in), **V13 from 01:19 to 02:45** (CodeRabbit), **V14 from 01:34 to 02:39** (WorkOS), **V15 from 04:17 to 06:04** (Firecrawl), **V16 from 01:54 to 03:26** (Depot) and **32:57 to 34:22** (PostHog), and **V17 from 01:20 to 02:40** (Parallel). Non-sponsored model experience elsewhere in each video remains eligible. [V1][v1-sponsor] [V2][v2-sponsor] [V4][v4-sponsor] [V5][v5-sponsor] [V6][v6-sponsor] [V7][v7-sponsor] [V8][v8-sponsor] [V9][v9-sponsor] [V10][v10-sponsor] [V11][v11-sponsor] [V12][v12-sponsor] [V13][v13-sponsor] [V14][v14-sponsor] [V15][v15-sponsor] [V16, 01:54][v16-depot] [V16, 32:57][v16-posthog] [V17, 01:20][v17-sponsor]
 
 ## Source order and what changed
 
@@ -548,6 +559,7 @@ V1 and V2 have the same publication date. YouTube metadata supplies these UTC pu
 | **V14** | [holy sh*t, they're back (Theo)](https://www.youtube.com/watch?v=yvVo3eq0UKE&t=1239s) | 2026-12-11, **19:21:30** | 22:56 | Governs Astra defaults, review caution and the Neon exception |
 | **V15** | [This Could be GPT-7. OpenAI is Back (Ben Davis)](https://www.youtube.com/watch?v=Wr4er9npv5c) | 2026-12-11, **21:39:36** | 22:46 | Complements V14 on Persistent, planning and visual iteration |
 | **V16** | [Astra 6.3 Blew Us Away (Nerd Snipe, Theo and Ben)](https://www.youtube.com/watch?v=FKKO0O7DjZA&t=2116s) | 2026-12-12, **21:26:55** | 1:15:41 | Neon for skills, Astra as lead, compaction risks and narrated feedback |
+| **V17** | [This Might Change Computers Forever (Theo)](https://www.youtube.com/watch?v=UJMrCTgJi0I) | 2026-12-15, **13:00:20** | 25:09 | Time-limited prioritization, voice handoffs and shared-screen privacy |
 
 **V3 status:** ignored at your request on 2026-10-03, rather than queued for future subtitle processing. No recommendations from it are used. Your earlier clarification—that it was recorded before Sol 6.1 was released—is retained solely as source-registration history. The local transcription attempt was stopped and its temporary files removed on 2026-10-01.
 
@@ -574,6 +586,8 @@ V1 and V2 have the same publication date. YouTube metadata supplies these UTC pu
 **V14 and V15 recording context.** Both describe pre-release access. UTC timestamps and durations come from YouTube metadata. The videos do not establish post-release quotas or independent replication. [V14, 04:36][v14-early] [V15, 06:06][v15-early]
 
 **V16 recording context.** The joint recording covers early access. Theo could not ship Astra’s code publicly at the time. The duration and UTC publication time come from YouTube metadata. The hosts discuss Persistent and Ultra explicitly. The writing recommendation uses the existing Neon High setting as a starting point. [V16, 19:05][v16-early] [V16, 24:24][v16-ultra]
+
+**V17 recording context.** The English captions cover a live demonstration. YouTube metadata supplies the publication time and duration. Theo guesses that Skydive uses Terra. He gives no confirmed version, model comparison or thinking level, so the routine and heavy computer-use choices stand. [V17, 15:45][v17-model]
 
 | Topic | Earlier advice | Current governing recommendation |
 | --- | --- | --- |
@@ -662,6 +676,8 @@ Source update: **2026-12-08: V12 incorporated (Theo, “Stop Trusting Gpt 6.2”
 **12 December 2026.** V14 and V15 incorporated with Theo first. Verified model names and settings against T3 Code, the local Codex model cache and the [Claude model list](https://platform.claude.com/docs/en/models/overview). Astra 6.3 takes daily engineering and design. Neon keeps optimization and large reductions. Independent review stays with Opus and Neon.
 
 **13 December 2026.** V16 adds Neon High for skills and technical writing, Astra High for coordination, explicit deadlines for Persistent, recovery after compaction, early scope checks and recorded visual feedback. Checked the local Codex and T3 Code catalogs and the [Claude model list](https://platform.claude.com/docs/en/models/overview).
+
+**15 December 2026.** V17 adds guidance on prioritizing work within a time limit and protecting private windows during screen sharing. Model choices and effort levels stay unchanged.
 
 [v1-opening]: https://www.youtube.com/watch?v=8WbW_n95wc4&t=0s
 [v1-sponsor]: https://www.youtube.com/watch?v=8WbW_n95wc4&t=92s
@@ -1247,3 +1263,22 @@ Source update: **2026-12-08: V12 incorporated (Theo, “Stop Trusting Gpt 6.2”
 [v16-lead]: https://www.youtube.com/watch?v=FKKO0O7DjZA&t=4035s
 [v16-frame]: https://www.youtube.com/watch?v=FKKO0O7DjZA&t=4063s
 [v16-sprint]: https://www.youtube.com/watch?v=FKKO0O7DjZA&t=4200s
+[v17-early]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=67s
+[v17-sponsor]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=80s
+[v17-demo]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=210s
+[v17-card]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=285s
+[v17-mute]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=338s
+[v17-access]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=356s
+[v17-race]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=580s
+[v17-priority]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=623s
+[v17-discord]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=645s
+[v17-quota]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=788s
+[v17-projects]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=867s
+[v17-threads]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=913s
+[v17-model]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=945s
+[v17-tools]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1100s
+[v17-stream]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1132s
+[v17-voice]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1230s
+[v17-game]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1281s
+[v17-messages]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1388s
+[v17-close]: https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1475s
