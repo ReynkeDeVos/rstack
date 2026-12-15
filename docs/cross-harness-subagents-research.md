@@ -4,7 +4,9 @@ Researched **3 October 2026** against current official documentation, provider-o
 
 ## Recommendation
 
-Use your existing model guide to choose the role and effort; give the harness an actual way to start the other harness. The practical pairing remains **Opus 5.5 builds; GPT-6.1 Sol investigates/reviews**, based on the maintained guide and Theo’s newer video at [21:34](https://www.youtube.com/watch?v=vu8X3YroB-w&t=1294s) and [27:51](https://www.youtube.com/watch?v=vu8X3YroB-w&t=1671s). Medium/High by task are the guide’s inferred starting settings, not effort levels established by those timestamps. [Maintained guide](~/.agents/skills/model-guide/references/model-guide.md)
+Use the [current workflow](../skills/ai-workflow/SKILL.md) for model selection and [handoff commands](../skills/ai-workflow/references/cli.md). The model choices and commands below document the October setup.
+
+The pairing at the time was **Opus 5.5 builds; GPT-6.1 Sol investigates/reviews**, based on the maintained guide and Theo’s newer video at [21:34](https://www.youtube.com/watch?v=vu8X3YroB-w&t=1294s) and [27:51](https://www.youtube.com/watch?v=vu8X3YroB-w&t=1671s). Medium/High by task are the guide’s inferred starting settings, not effort levels established by those timestamps.
 
 **Your installed CLIs and T3 Code v0.0.44 already support plugin-free delegation by launching the other CLI through the shell.** A Claude-led T3 session was observed running a Codex worker, and a Claude Opus 5.5 worker launched by this Codex session completed successfully. Updating T3 is needed for its newer app-owned cross-provider child-task interface, not for executing a worker through the shell. The official Claude → Codex plugin and a shared MCP adapter are optional conveniences. [T3 app-owned orchestration design](https://github.com/pingdotgg/t3code/blob/v0.0.46-nightly.20261003.2632/docs/orchestration-v2/orchestrator-mcp-server.md)
 
