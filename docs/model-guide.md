@@ -31,7 +31,7 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14 and V17. Ben Davis supp
 
 **Start with Astra High.** Diagnose why reopening got slower with Astra. To drive measured reopen time down to a target, give Neon the warm-reopen benchmark, constraints and stopping rule. Keep ordinary simplification and refactors on Astra. [V14, 20:39][v14-neon] [V11, 15:58][v11-fable-bench]
 
-**Specialists still matter.** Opus handles bounded evidence gathering, Haiku classifies large batches and Fable offers another direction if work stalls. V14–V16 do not compare those roles directly. For missing models or quota, use the [task fallbacks](../skills/ai-workflow/SKILL.md#when-a-model-is-unavailable). Older Astra models retain the heavy computer-use role under the existing fallback policy. [V10, 14:04][v10-cu] The new engineering and design recommendations depend on the improvement in 6.3. [V14, 21:31][v14-older]
+**Specialists still matter.** Opus handles bounded evidence gathering, Haiku classifies large batches and Fable offers another direction if work stalls. V14–V16 do not compare those roles directly. For missing models or quota, use the [task fallbacks](../skills/ai-workflow/SKILL.md#when-a-model-is-unavailable). By user preference, Astra 6.3 is the minimum for all tasks, including demanding computer use. The new engineering and design recommendations depend on the improvement in 6.3. [V14, 21:31][v14-older]
 
 | Your task | Model to choose | Thinking level | Why / video evidence |
 | --- | --- | --- | --- |

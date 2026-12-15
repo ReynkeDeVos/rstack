@@ -34,7 +34,7 @@ When asked what to prioritize, use the available project context to recommend th
 
 ## When a model is unavailable
 
-Use these alternatives for missing models or exhausted quota and tell the user in chat. For reviews, follow [Cross-review before merge](#cross-review-before-merge) exclusively. Astra versions before 6.3 qualify only for heavy computer use.
+Use these alternatives for missing models or exhausted quota and tell the user in chat. For reviews, follow [Cross-review before merge](#cross-review-before-merge) exclusively. Every Astra task requires version 6.3 or later, including retries.
 
 | Task | First fallback | If unavailable |
 | --- | --- | --- |
