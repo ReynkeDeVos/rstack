@@ -1,11 +1,13 @@
 ---
 name: ai-workflow
-description: Routes each task to its model and thinking level, and gates merging medium and larger pull requests on a cross-model review. Use when spawning or delegating a subagent, handing off a review, getting unstuck on a hard problem or on work that keeps circling before it ships, opening or merging a pull request, or when asked which model or thinking level to use.
+description: Routes each task to its model and thinking level, and gates merging medium and larger pull requests on a cross-model review. Use when spawning or delegating a subagent, handing off a review, getting unstuck on a hard problem or on work that keeps circling before it ships, opening or merging a pull request, or when asked what to prioritize in the time available or which model or thinking level to use.
 ---
 
 # AI workflow
 
 Use this table for recommendations and handoffs. Set the model and thinking level on each handoff. The user chooses the current session’s model and effort.
+
+When asked what to prioritize, use the available project context to recommend the most useful next action that fits the user’s time. Explain why it comes first. A time limit on a planning question does not authorize a sustained run.
 
 | Task | Covers | Model | Thinking |
 | --- | --- | --- | --- |
@@ -20,20 +22,19 @@ Use this table for recommendations and handoffs. Set the model and thinking leve
 | Write skills & docs | Skills, agent instructions, system prompts, technical documentation and how-tos | Gemini 4 Neon | High |
 | Sustained work | Explicitly requested sustained execution or monitoring with a concrete deadline or time budget, including render queues | GPT-6.3 Astra | Persistent if supported, otherwise High |
 | Search & gather | Bounded lookups and side tasks for a lead | Opus 5.5 | Medium |
-| Use a computer | Routine browser and computer tasks | GPT-6.2 Sol | Medium; High for difficult dependencies |
-| Heavy computer use | Especially demanding computer tasks | GPT-6.3 Astra | High |
+| Use a computer | Routine and demanding browser and desktop tasks | GPT-6.3 Astra | High |
 
 - **Astra** handles diagnosis through verification. For ambiguous plans, surface decisions that would change the design. Use an applicable design skill when available. For open-ended visuals, compare distinct directions (try 3–5 for a small exploration) and refine one. Use narrated recordings as feedback when supplied and supported. Inspect the render, including timing, motion and contact in animations.
 - **Long runs.** Preserve the goal, constraints, verified results, failed approaches and next step. Recheck them against the request after compaction. Keep experiments separate and return decisions to the lead. For sustained work, specify the deadline with time zone or the duration, checkpoints and stop condition. Require the tools and keep the budget on fallbacks. Stop at completion or the agreed limit and report what was verified and what remains.
 - **Neon** writes instructions for different models. When revising skills, remove obsolete workarounds and check that triggers and safeguards still hold. Give Neon the path to any required skill and tell it to read it. For optimization, specify the exact benchmark, behavior to preserve and stopping point. Recommend `/goal` for long runs. Separate unrelated work, bring back findings from an independent review thread and enforce the review limits below. Require measurements or `file:line` evidence for code claims.
 - **Opus** handles bounded searches and independent reviews of GPT and Gemini work. Use Extra High for investigations requiring many checks, such as replaying a large log corpus. Avoid Low and Max.
 - **Fable** gives a fresh diagnosis or direction when the first approach stalls. Return implementation to the original builder. Verify its claims and run checks on any edits it makes. Reserve Extra High for the hardest problems. Avoid Max, swarms and long audits.
-- **Sol** handles routine computer use. Raise it to Extra High only if High falls short. Both computer-use rows require a target with the necessary tools.
+- **Computer use.** Check that the target has the tools the task needs. Screen control alone may require opening a terminal to run commands. On a shared screen, stay in the intended window and pause before switching if the next view could expose private data.
 - **Haiku** labels data with reasoning enabled. It never writes code, decides or gives final review. Low is for simple, checked tasks and High for longer batches.
 
 ## When a model is unavailable
 
-Use these alternatives for missing models or exhausted quota and tell the user in chat. For reviews, follow [Cross-review before merge](#cross-review-before-merge) exclusively. Astra versions before 6.3 qualify only for heavy computer use.
+Use these alternatives for missing models or exhausted quota and tell the user in chat. For reviews, follow [Cross-review before merge](#cross-review-before-merge) exclusively. Every Astra task requires version 6.3 or later, including retries.
 
 | Task | First fallback | If unavailable |
 | --- | --- | --- |
@@ -59,7 +60,7 @@ Use these alternatives for missing models or exhausted quota and tell the user i
 6. A run is stuck when two attempts at the same problem have failed, it keeps circling one decision, or finished work keeps collecting more fixes instead of shipping. Switch the work to the Get unstuck row's model with the problem, the evidence, the diff and what was tried, and ask what actually remains. It answers with a fix, a plan for the original row's model, or "ship it".
 7. If an optimization plateaus, use a throwaway branch to test bolder approaches against the exact symptom. Have the optimizer rank gains and split the wins into small, independently verified changes. For an authorized batch of PRs, use one searchable tag in every title and description. Keep the exploratory diff as evidence. If the split still falls short, ask Fable for a cleaner approach.
 
-Astra’s evidence-backed assessment of its own work is useful for deciding when to stop. As an independent reviewer it can send other builders after speculative issues. Keep Astra and Sol out of code reviews and review councils.
+Astra’s evidence-backed assessment of its own work is useful for deciding when to stop. As an independent reviewer it can send other builders after speculative issues. Keep Astra out of code reviews and review councils.
 
 ## Cross-review before merge
 
@@ -77,7 +78,7 @@ Only medium and larger changes need it. A change is **small** when a reader take
 
 Low, Medium, High and Extra High map to `low`, `medium`, `high` and `xhigh`. Apply the selected level to the examples. Use Standard service on Astra High. For eligible sustained runs, replace `high` with `persistent` where supported. It cannot be combined with `ultra`. Ultracode is a separate toggle.
 
-Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through `delegate_task`, since it applies the thinking level for every model. The IDs come from `orchestrator_capabilities`; recheck there if a call is rejected. If a listed model is missing, rejected, or out of quota, switch to the newest eligible version of the same model not yet tried in this handoff (Sol to Sol, Opus to Opus, never Sol to Astra or Luna) that `orchestrator_capabilities` lists, and tell the user in chat. If none is left, use the task fallback or Cross-review above and tell the user in chat, or report the handoff as blocked; a cross-family review never chains into the opener's own family. Outside T3 Code, the Claude aliases in the [handoff commands](references/cli.md) already pick the newest eligible version, and `~/.codex/models_cache.json` lists the GPT versions.
+Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through `delegate_task`, since it applies the thinking level for every model. The IDs come from `orchestrator_capabilities`; recheck there if a call is rejected. If a listed model is missing, rejected, or out of quota, switch to the newest eligible version of the same model not yet tried in this handoff (for example, Opus to Opus) that `orchestrator_capabilities` lists, and tell the user in chat. If none is left, use the task fallback or Cross-review above and tell the user in chat, or report the handoff as blocked; a cross-family review never chains into the opener's own family. Outside T3 Code, the Claude aliases in the [handoff commands](references/cli.md) already pick the newest eligible version, and `~/.codex/models_cache.json` lists the GPT versions.
 
 When running in Antigravity or `agy`, route Claude models through Claude (`claudeAgent` via `delegate_task` in T3 Code; `claude -p` outside it) in preference to the Anthropic models exposed via Antigravity/`agy` (including native subagents or swarms). Fall back to an Anthropic model via Antigravity/`agy` only when `claudeAgent` or `claude` is unavailable, missing that model, or out of quota (check `agy models` outside T3 Code; on T3 Code's `antigravity`, pass `thought_level`, capped at `"high"` for Claude models only), tell the user in chat, and fall back to another model family only if that is unavailable too.
 
@@ -87,7 +88,6 @@ When running in Antigravity or `agy`, route Claude models through Claude (`claud
 | Opus 5.5 | `claudeAgent` | `claude-opus-5-5` | `{"effort":"high"}` |
 | Fable 5.2 | `claudeAgent` | `claude-fable-5-2` | `{"effort":"high"}` |
 | GPT-6.3 Astra | `codex` | `gpt-6.3-astra` | `{"reasoningEffort":"high","serviceTier":"default"}` |
-| GPT-6.2 Sol | `codex` | `gpt-6.2-sol` | `{"reasoningEffort":"medium"}` |
 | Haiku 5.5 | `claudeAgent` | `claude-haiku-5-5` | `{"effort":"medium"}` |
 
 Outside T3 Code, read the [handoff commands](references/cli.md) for your harness before delegating.
