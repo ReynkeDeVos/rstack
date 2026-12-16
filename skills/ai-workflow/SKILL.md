@@ -52,7 +52,7 @@ Use these alternatives for missing models or exhausted quota and tell the user i
 | Write skills & docs | GPT-6.3 Astra High | Opus 5.5 High |
 | Sustained work | Gemini 4 Neon Extra High | Opus 5.5 High |
 | Search & gather | Gemini 4 Neon High with verified claims | GPT-6.3 Astra High |
-| Routine / heavy computer use | Gemini 4 Neon High / Extra High respectively | Opus 5.5 High |
+| Use a computer | Gemini 4 Neon High for routine tasks, Extra High for demanding tasks | Opus 5.5 High |
 
 ## Routing
 
@@ -86,7 +86,7 @@ Only medium and larger PRs require independent review. A change is **small** whe
 
 ## Settings
 
-Low, Medium, High and Extra High map to `low`, `medium`, `high` and `xhigh`. Apply the selected level to the examples. Use Standard service on Astra High. For eligible sustained Astra runs, replace `high` with `persistent` where supported. It cannot be combined with `ultra`. Ultracode is a separate toggle.
+Low, Medium, High and Extra High map to `low`, `medium`, `high` and `xhigh`. Apply the selected level to the examples. Use Standard service on Astra High. Use `persistent` only for Astra on the **Sustained work** route when supported. Keep `high` when Astra is a fallback on another route, even with a deadline. Never combine `persistent` with `ultra`. Ultracode is a separate toggle.
 
 Inside T3 Code (the `t3-code` MCP tools are present), hand off every row through `delegate_task`, since it applies the thinking level for every model. The IDs come from `orchestrator_capabilities`; recheck there if a call is rejected. If a listed model is missing, rejected, or out of quota, switch to the newest eligible version of the same model not yet tried in this handoff (for example, Opus to Opus) that `orchestrator_capabilities` lists, and tell the user in chat. If none is left, use the task fallback or Cross-review above and tell the user in chat, or report the handoff as blocked; a cross-family review never chains into the opener's own family. Outside T3 Code, the Claude aliases in the [handoff commands](references/cli.md) already pick the newest eligible version, and `~/.codex/models_cache.json` lists the GPT versions.
 
