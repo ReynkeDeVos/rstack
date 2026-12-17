@@ -1,6 +1,6 @@
 # AI model and thinking-level guide
 
-Updated **16 December 2026** with [Theo’s model tier list][v18-list]. Choose **GPT-6.3 Astra / High** with Standard service to lead, investigate, build, plan products and design interfaces. Choose **Gemini 4 Neon / High** to write skills, agent instructions and technical documentation. Keep **Neon / Extra High** for performance targets and substantial code reduction. Theo explicitly chose Neon for skills. High for that work is our starting point. [V14, 07:09][v14-default] [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] [V16, 43:44][v16-perf]
+Updated **17 December 2026** with [Ben Davis’s Astra 6.3 workflow guide][v19-opening]. [Theo’s model tier list][v18-list] continues to govern routes where they differ. Choose **GPT-6.3 Astra / High** with Standard service to lead, investigate, build, plan products and design interfaces. Choose **Gemini 4 Neon / High** to write skills, agent instructions and technical documentation. Keep **Neon / Extra High** for performance targets and substantial code reduction. Theo explicitly chose Neon for skills. High for that work is our starting point. [V14, 07:09][v14-default] [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] [V16, 43:44][v16-perf]
 
 **Independent review.** Theo now asks Neon to review Astra’s work. Neon can take speculative suggestions too literally when it builds, so keep Astra out of independent reviews. Use Neon Extra High for GPT and Claude work and Opus High for Gemini work. The [workflow skill](../skills/ai-workflow/SKILL.md#cross-review-before-merge) defines the evidence, review limits and fallback order. [V18, 23:19][v18-review] [V14, 05:36][v14-noise]
 
@@ -10,7 +10,7 @@ Updated **16 December 2026** with [Theo’s model tier list][v18-list]. Choose *
 
 **Previous workflow (V5/V6, superseded 14 November):** Opus 5.5 / Extra High leads implementation; GPT-6.1 Sol / High supplies independent audit and difficult investigation; Haiku 5.5 / Medium handles bounded supporting work. V5 restores Theo’s Opus-builder/Sol-auditor pairing and adds Haiku for collecting evidence, categorizing, and trying candidates with an objective check. It supersedes V4’s Sol-first coding default under your recency rule. Opus Extra High carries forward Ben’s compatible explicit setting; Sol and Haiku levels are suggested. Sol Medium remains a useful existing setup for bounded work and the practical starting point for general questions. V6 leaves this trio in place and adds **Fable 5.2 / High** as a read-only advisor when a run is stuck or a problem is hard and open-ended; Fable does not replace Opus as the builder. [V6, 07:43][v6-daily-driver] [V6, 36:43][v6-mcp] [V6, 46:42][v6-verdict] [V5, 31:31][v5-coding] [V5, 38:28][v5-audit] [V5, 39:07][v5-final-pairing] [V4, 17:27][v4-effort]
 
-I checked V14–V18 against full English auto-captions and YouTube publication metadata. I inspected Theo’s model picker in V14 and selected frames in V16, including the game and UI variants. I checked the V18 title experiment and final tier list on screen. Earlier sources retain their original versions and recording context below. V3 remains excluded.
+I checked V14–V19 against full English auto-captions and YouTube publication metadata. I inspected Theo’s model picker in V14 and selected frames in V16, including the game and UI variants. I checked the V18 title experiment and final tier list on screen. Earlier sources retain their original versions and recording context below. V3 remains excluded.
 
 ## What determines the recommendations
 
@@ -25,7 +25,7 @@ I checked V14–V18 against full English auto-captions and YouTube publication m
 - **Sponsor segments are excluded.** Their endorsements, demonstrations, and product claims do not inform the chooser, tool recommendations, research workflow, or skill handoffs. This applies to earlier videos too.
 - **Inferences stay visible.** When the videos do not establish a winner or a task-specific thinking level, identify the recommendation as a starting hypothesis rather than attributing it to Theo or Ben.
 
-Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis supplied V4, V10 and V15. V8 and V16 are joint episodes. The [source table](#source-order-and-what-changed) records publication order.
+Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis supplied V4, V10, V15 and V19. V8 and V16 are joint episodes. The [source table](#source-order-and-what-changed) records publication order.
 
 ## Choose by task
 
@@ -47,7 +47,7 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis
 | Write or revise skills, agent instructions, system prompts, technical docs or how-tos | **Gemini 4 Neon** | **High**, suggested | Theo prefers Neon for instructions that different models can follow. Ben favors it for technical writing. Fall back to Astra High, then Opus High. [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] |
 | Write a product plan, proposal, announcement or feature explanation | **GPT-6.3 Astra** | **High** | Ben values Astra’s questions during creative planning. Theo shows a research-based HTML announcement. Neon High remains the fallback. [V16, 18:02][v16-technical] [V14, 09:28][v14-plan] [V9, 21:20][v9-plan-prompt] |
 | Coordinate work across agents | **GPT-6.3 Astra** | **High** | Keep the goal and original evidence with the lead. Delegate for specialist expertise, independent checks or parallel work. [V16, 55:00][v16-overhead] [V16, 1:07:15][v16-lead] |
-| Turn ambiguous requirements into an implementation plan | **GPT-6.3 Astra** | **High** | Exchange questions and constraints until the plan is clear enough to implement. [V15, 21:25][v15-plan] |
+| Turn ambiguous requirements into an implementation plan | **GPT-6.3 Astra** | **High** | Agree on the end state. Check which constraints are real and whether the work needs a staged rollout. [V15, 21:25][v15-plan] [V19, 07:01][v19-end-state] [V19, 09:17][v19-limits] [V19, 16:51][v19-high-to-persistent] |
 | Diagnose regressions or investigate architecture | **GPT-6.3 Astra** | **High** | Ask for a causal explanation, evidence and a check. Opus High is the first fallback. [V14, 22:18][v14-investigate] |
 | A run is stuck: two attempts at the same problem failed, it keeps circling one decision, or work keeps circling before it ships | **Fable 5.2** takes the work over; when Fable is unavailable or out of quota, **Opus 5.5** (or **Gemini 4 Neon** if Opus is the stuck model or unavailable) | **High** (**Extra High** for the hardest Fable problems or Neon fallback), suggested | V6: Fable cut through hours of MCP back-and-forth. V7: Fable verified Opus’s test environment and found the problem Opus had missed, cutting data over the wire about 150x; and when Opus kept finding more to do, Fable audited the work, said it was fine, and everything it called good to merge was. V8: Theo uses it to push work stuck at the last 10% over the line, and Ben brings it out as the atomic bomb when every model keeps producing nonsense. V11 also shows Fable missing a symptom because it benchmarked cold launch instead of warm reopen, and then distilling Neon’s +36k LOC exploratory spike into a ~300 LOC mergeable PR. Fable lets nitpicks slide, makes some wrong claims and calls work done without running checks, so check its answer and run the checks on any fix it makes. Without Fable, switching families (Opus ↔ Neon, with Neon verifying every claim) provides fresh eyes. [V11, 15:58][v11-fable-bench] [V11, 17:01][v11-distill] [V8, 43:12][v8-last-ten] [V8, 42:51][v8-atomic] [V8, 34:14][v8-unverified] [V6, 36:43][v6-mcp] [V7, 29:37][v7-fable-verify] [V7, 30:19][v7-fable-env] [V7, 39:35][v7-merge-audit] [V7, 40:41][v7-good-to-merge] [V6, 38:46][v6-autonomy] |
 | Novel ideas or judgment calls where options converge | **Fable 5.2** as an advisor | **High** | Bring a stuck decision and evidence, then have the builder verify the proposed approach. [V7, 38:11][v7-variety] [V8, 34:55][v8-oracle] |
@@ -56,8 +56,8 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis
 | Independent PR review | **Gemini 4 Neon** for GPT and Claude PRs, **Opus 5.5** for Gemini PRs | **Extra High** for Neon, **High** for Opus | Require verified findings. Only GPT PRs have a fallback reviewer, Opus. [V18, 23:19][v18-review] [V12, 10:03][v12-stop-reviews] |
 | Research an API, library, or technical question on the web | **Opus 5.5**; **Fable 5.2** for deep or qualitative analysis | **Medium** for bounded collection; **High** for synthesis | V7 retires Haiku side tasks and Sol for coding work; Anthropic suggests Fable for deep research. The lead checks sources and resolves conflicts; all models need source tools. Supersedes V5’s Haiku/Sol research split. [V7, 11:18][v7-haiku] [V7, 15:33][v7-orchestration] [Claude model guide][claude-dev-models] |
 | Explore and implement websites, UI, SVGs or visualizers | **GPT-6.3 Astra** | **High** | Compare distinct directions, refine one and inspect the real output. For an existing design, implement it directly. [V14, 08:11][v14-svg] [V15, 17:03][v15-variants] |
-| Interaction, animation, 3D scenes, games or video editing | **GPT-6.3 Astra** | **High** | Verify motion, timing, audio and contacts on playback. Ben’s media workflow requires a harness that actually supplies the media. [V14, 16:15][v14-motion] [V15, 02:52][v15-motion] [V15, 18:18][v15-media] |
-| Other sustained production or monitoring with a requested deadline or time budget | **GPT-6.3 Astra** | **Persistent** when available, otherwise **High** | Agree on the result, checkpoints and stop condition. Stop on completion or at the limit. A time budget grants no merge permission. [V15, 09:11][v15-monitor] [V16, 23:28][v16-deadline] |
+| Interaction, animation, 3D scenes, games or video editing | **GPT-6.3 Astra** | **High** | Check motion, timing, audio and contact on playback. When the harness supports video, use narrated recordings to show what needs fixing. [V14, 16:15][v14-motion] [V15, 02:52][v15-motion] [V15, 18:18][v15-media] [V19, 18:30][v19-animation] [V19, 21:58][v19-verify] |
+| Other sustained production or monitoring with a requested deadline or time budget | **GPT-6.3 Astra** | **High** to plan, then **Persistent** when supported (otherwise **High**) | Set checkpoints and a completion test. Stop on completion or at the limit. A time budget grants no merge permission. [V15, 09:11][v15-monitor] [V16, 23:28][v16-deadline] [V19, 11:00][v19-budget] [V19, 11:50][v19-monitor] [V19, 16:51][v19-high-to-persistent] |
 | Routine and demanding browser or desktop tasks | **GPT-6.3 Astra** with the required computer tools | **High**. If unavailable, use **Gemini 4 Neon** at **High** for routine or **Extra High** for demanding tasks, then **Opus 5.5 / High**. | The 15 December preference extends Astra to routine work. Ben tested quick tasks with Sol 6.2 and praised Astra 6.2 for computer use. V17 offers no head-to-head comparison. Monitor permission prompts on heavy runs given Theo’s earlier freeze. [V10, 19:04][v10-sol-cu] [V10, 14:04][v10-cu] [V17, 15:45][v17-model] [V8, 50:29][v8-freeze] [V9, 06:36][v9-cua] |
 | Create a specific Blender/3D asset from a reference | **GPT-6.3 Astra** | **High** | This extends the current 3D route to Blender. The earlier Blender-specific example used Sol. V14–V16 do not compare the two in Blender. [V2, 24:59][v2-blender] [V14, 08:11][v14-svg] [V15, 10:28][v15-rig] |
 | Produce an interactive graph or explanatory visualization in chat | **GPT-6.3 Astra**, then **Gemini 4 Neon** or **Fable 5.2** for distinctive visualizers | **High** | Ask for a visualization explicitly and check that the harness can render it. Ben used Codex desktop. T3 Code can render inline HTML. [V4, 13:01][v4-visualize] [V9, 12:52][v9-viz] [V7, 36:15][v7-unprovable] |
@@ -102,7 +102,7 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis
 
 **GPT-6.3 Astra / High** is the observed T3 Code setting for new threads at 07:09. The picker shows High with Standard service. This is the basis for using High across everyday Astra routes. The local Codex catalog defaults to Medium. The task assignments are a synthesis. [V14, 07:09][v14-default]
 
-**Persistent** is for explicitly requested sustained Astra work. A deadline alone leaves specialist routes intact. If the harness lacks this setting, use Astra High with the same time limit. Give Astra a concrete deadline (including time zone) or duration, checkpoints and a clear completion test. Ben found deadlines effective for ongoing polish. Theo still saw early stops after a failed attempt and compaction. In T3 Code, `persistent` and `ultra` are mutually exclusive values of `reasoningEffort`. [V16, 21:22][v16-mixed] [V16, 22:00][v16-stop] [V16, 23:28][v16-deadline] [V16, 24:24][v16-ultra]
+**Persistent** is for explicitly requested sustained Astra work. Plan on **High** first. Set a deadline with a time zone or give a duration, checkpoints and a completion test. Then switch to **Persistent** if supported, otherwise stay on High with the same budget. A deadline alone leaves specialist routes intact. Theo saw early stops after a failed attempt and compaction. In T3 Code, `persistent` and `ultra` are mutually exclusive values of `reasoningEffort`. [V16, 21:22][v16-mixed] [V16, 22:00][v16-stop] [V16, 23:28][v16-deadline] [V16, 24:24][v16-ultra] [V19, 16:51][v19-high-to-persistent]
 
 **Across compactions**, keep a short record of the goal, constraints, verified results, failed approaches and next step. Recheck it against the original request when resuming. One failed approach can look like an impossible task after summarization. Theo reports better continuity with more context. The local Codex catalog on 13 December listed 272,000 tokens by default and 872,000 maximum for Astra 6.3. Keep the existing default. [V16, 06:40][v16-music] [V16, 20:25][v16-context] [V16, 22:41][v16-notes]
 
@@ -125,10 +125,11 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis
 | **High** | Astra for engineering, visual work, computer use and general questions. Opus for long builds, bulk automation, review and investigation. Fable for advice. Neon for skills, technical writing and small fallback edits. |
 | **Extra High / `xhigh`** | **Gemini 4 Neon for performance, code reduction, fallback builds and cross-family review of GPT and Claude PRs with verified claims (V18).** Opus 5.5 for check-heavy work (V7) and long unattended runs (Ben’s V4 everyday setting, now superseded as the default). Fable 5.2 Extra High scored highest on Anthropic’s Frontier Code chart; use it for the hardest advisor questions. |
 | **Max** | Avoid. Ben rejects Max on Claude; Theo calls it garbage in V7 and says Fable 5.2 consistently scores worse on Max than on Extra High in most benchmarks. Some Sol benchmark regressions remain supporting observations. |
-| **Persistent** | Astra 6.3 for requested sustained work with a deadline or duration and checks. Choose Persistent or Ultra, never both. |
+| **Persistent** | Astra 6.3 for explicitly requested sustained work after planning on High, with a deadline or duration and completion check. Choose Persistent or Ultra, never both. |
 
 What the videos explicitly establish:
 
+- **Ben, GPT-6.3 Astra (V19).** He plans on **High** and switches to **Persistent** for timed execution. He used **Medium** once for quick feedback on a plan while conserving quota. [V19, 11:00][v19-budget] [V19, 16:51][v19-high-to-persistent] [V19, 17:24][v19-medium-feedback]
 - **Theo, Opus 5.5 and Fable 5.2 (V7; V8 states no levels):** High is his everyday Opus setting; Medium and Extra High are very good; Low and Max are garbage; Fable 5.2 does worse on Max than on Extra High. [V7, 07:48][v7-high] [V7, 08:17][v7-max]
 - **Ben, GPT-6.2 Astra and Sol (V10):** no prescribed task thinking level; relays OpenAI’s Extra High announcement benchmark claim for Astra 6.2 and mentions running Astra subagents on Max during death loops while checking usage limits. Uses Sol 6.2 on Ultrafast (a speed tier, not a thinking level) for quick Codex desktop and computer-use tasks. [V10, 14:13][v10-xhigh-claim] [V10, 19:04][v10-sol-cu] [V10, 19:40][v10-max-subagents]
 - **Ben, Opus 5.5 (V4, superseded as default):** Extra High works well in his heavy everyday use; he sets it once and leaves it there. He rejects Max on Claude. This is hands-on advice rather than a universal proof that lower levels cannot work. [V4, 03:11][v4-game] [V4, 17:27][v4-effort]
@@ -155,7 +156,7 @@ Use **Neon High** for instructions another agent or developer must follow. For e
 
 ### Plan coding work
 
-Use **Astra High** to trace constraints and identify decisions that would change the design. Ben uses detailed voice prompts and iterates on the questions Astra raises. Turn the decisions into a readable plan with verifiable milestones. Theo asks for an announcement-style HTML draft when the audience needs to see the result. [V15, 21:25][v15-plan] [V14, 09:28][v14-plan]
+Use **Astra High** to define the end state and identify decisions that would change the design. Ben describes the goal by voice, asks Astra to restate it and corrects assumptions such as a resource cap or a mandatory pilot. Turn the decisions into verifiable milestones. Theo asks for an announcement-style HTML draft when the audience needs to see the result. [V15, 21:25][v15-plan] [V14, 09:28][v14-plan] [V19, 07:01][v19-end-state] [V19, 08:31][v19-context-cap] [V19, 09:17][v19-limits] [V19, 15:42][v19-audio] [V19, 16:51][v19-high-to-persistent]
 
 If a small change starts to need a new service, abstraction or extensive test infrastructure, trace that need back to the original request before building it. [V16, 40:01][v16-scope]
 
@@ -168,7 +169,7 @@ If distinct approaches remain hard to judge, give **Fable High** the constraints
 3. **Inspect the real result.** Check relevant screen sizes and inputs, and that the visual still shows what it must. For animations, assess timing, interruption, reduced motion, and performance. If the user supplies a narrated recording and the harness supports it, match comments to moments in the recording and replay the affected interactions after editing. [V16, 38:16][v16-playtest] [V16, 1:01:47][v16-screen]
 4. **Use independent technical review when needed.** Follow the [cross-review rules](../skills/ai-workflow/SKILL.md#cross-review-before-merge). Check logic, regressions and performance evidence. Judge aesthetics against the intended design and rendered output. [V18, 23:19][v18-review] [V7, 36:15][v7-unprovable] [V6, 32:54][v6-slop] [V6, 22:38][v6-redesign] [V6, 45:29][v6-coherent] [V4, 10:35][v4-refactor] [V1, 20:12][v1-design]
 
-For animation or 3D work, inspect the movement in context. Ben caught a hand passing through a character during a grapple and checked the corrected shot. Theo still found rough audio and animation in an otherwise playable build. [V15, 02:52][v15-motion] [V15, 03:25][v15-fix] [V14, 16:15][v14-motion]
+For animation or 3D work, inspect the movement in context. Ben caught a hand passing through a character during a grapple and checked the corrected shot. A reference clip can show the intended movement. A narrated playthrough can show where the result feels wrong. Theo still found rough audio and animation in an otherwise playable build. [V15, 02:52][v15-motion] [V15, 03:25][v15-fix] [V14, 16:15][v14-motion] [V19, 18:30][v19-animation] [V19, 20:21][v19-playthrough] [V19, 21:58][v19-verify]
 
 ## When and how to research
 
@@ -533,13 +534,23 @@ Theo ranks the models he uses by frequency and distinctive value. He separates p
 - **Narrow tasks.** Sonnet 5.5 (B) produced 42 useful titles in 44 attempts with a 1.40-second median in the displayed test. Judge the entire task, including tokens consumed and elapsed time. Theo would have a stronger model automate batches once assigned to Haiku 5.5 (C). [V18, 15:06][v18-titles] [V18, 16:26][v18-sonnet] [V18, 17:05][v18-bulk]
 - **Outside the rotation.** He removed GPT-6.2 Sol (C) after low-priority feedback inflated changes. GPT-6.1 Terra, GPT-6 Luna and Wonder Full (D) lost ground, though he still likes Wonder Full’s adjustable tone for personal agents. Grok 4.7 and Gemini 4 Carbon land in G. He leaves insufficiently tested releases such as the new DeepSeek snapshot and Muse Ember unranked. [V18, 06:48][v18-sol] [V18, 10:09][v18-tone] [V18, 18:20][v18-untested] [V18, 26:06][v18-final]
 
+### V19 · Ben Davis, Everything You Need to Know to Get the Most Out of Astra 6.3
+
+Ben describes running Astra 6.3 across several machines. His multi-day rollout shows how he used Persistent. Theo still saw Astra stall on long builds, so **Opus 5.5 High** remains the choice for multi-stage rewrites, migrations and ports. [V19, 00:00][v19-opening] [V18, 25:19][v18-opus] [V18, 26:10][v18-persistent]
+
+- **Check assumptions before execution.** Ben reports that Astra set a 6,144-token context limit on his DeepSeek deployment. Correcting it took the same setup from 59 to 85 passing checks out of 87. On his own system he also had to explain that he wanted a unified rollout and had no need for a pilot or a pause after each phase. [V19, 07:01][v19-end-state] [V19, 08:31][v19-context-cap] [V19, 09:17][v19-limits]
+- **Plan on High, then run with a budget.** Ben gives Astra detailed context, often as audio, asks it to explain the plan back to him and resolves open questions on **High**. He then gives **Persistent** a goal and a time budget. His system pooled compute jobs and tracked storage, model usage and assets. He reports about 11 hours to bring the main service online and several days of follow-up work. [V19, 03:41][v19-system] [V19, 11:00][v19-budget] [V19, 15:42][v19-audio] [V19, 16:31][v19-brain-dump] [V19, 16:51][v19-high-to-persistent]
+- **Monitor and resume.** Ben used a second Persistent thread to watch machine health during the rollout. His permission to merge and deploy fixes applied to his own setup. When a CLI update broke a run or an existing thread retained an old agent limit, he pointed a fresh thread at the previous work. T3 Code side chats let him check progress without interruption. He also used separate threads to explore fixes and sent decisions back to the main run. [V19, 11:50][v19-monitor] [V19, 12:40][v19-recovery] [V19, 13:09][v19-subagent-cap] [V19, 13:39][v19-side-chat] [V19, 14:37][v19-spinoff]
+- **Feedback across threads.** To conserve Codex quota, Ben used Opus for a timeline and Fable for a plan. He shared the plan’s thread link with Astra **Medium**, answered its questions by voice and sent the feedback to Fable for implementation. This single example leaves the independent review rules unchanged. [V19, 01:26][v19-quota] [V19, 17:01][v19-plan-feedback] [V19, 17:24][v19-medium-feedback]
+- **Verify with recordings.** Ben cites another developer’s motion reference videos as a way to improve animation. For his own game project he found Astra 6.3’s dungeon more playable than 6.2’s, but the first version lacked depth. He narrated playthroughs to point out simple puzzles and missing backtracking. After several passes he liked the result and still wanted more polish before shipping. [V19, 18:30][v19-animation] [V19, 19:22][v19-dungeon-compare] [V19, 20:02][v19-dungeon-build] [V19, 20:21][v19-playthrough] [V19, 21:58][v19-verify]
+
 ### Ben’s earlier reported reaction
 
 V2 reports Ben finding Sol more dependable than Astra’s inconsistent behavior. That remains second-hand historical context; V4 supplies his direct, fuller Sol 6.1 review. V14 and V15 address the newer Astra generation. [V2, 11:59][v2-ben] [V4, 19:31][v4-workhorse]
 
 ### Excluded sponsor segments
 
-Your clarification on **2026-10-03** excludes sponsorship from consideration, including earlier videos. These segments contribute no tool, model, harness, or research recommendations: **V1 at 01:32**, **V2 at 01:36**, **V4 from 04:42 to 06:14**, **V5 from 02:16 to 03:40**, **V6 from 01:50 to 03:15**, **V7 from 01:32 to 02:50** (Browserbase and Stagehand), **V8 from 02:07 to 03:29** (General Translation), **18:54 to 20:37** (CodeAF by AgentField) and **44:56 to 47:02** (Paper, including its Sonnet 5.5 demo), **V9 from 02:10 to 03:01** (WorkOS), **V10 from 04:42 to 06:51** (Infisical), **V11 from 01:25 to 03:39** (Blacksmith), **V12 from 01:03 to 02:21** (WorkOS, including the Opus MCP-auth tweet lead-in), **V13 from 01:19 to 02:45** (CodeRabbit), **V14 from 01:34 to 02:39** (WorkOS), **V15 from 04:17 to 06:04** (Firecrawl), **V16 from 01:54 to 03:26** (Depot) and **32:57 to 34:22** (PostHog), **V17 from 01:20 to 02:40** (Parallel) and **V18 from 01:53 to 04:12** (Blacksmith). Non-sponsored model experience elsewhere in each video remains eligible. [V1][v1-sponsor] [V2][v2-sponsor] [V4][v4-sponsor] [V5][v5-sponsor] [V6][v6-sponsor] [V7][v7-sponsor] [V8][v8-sponsor] [V9][v9-sponsor] [V10][v10-sponsor] [V11][v11-sponsor] [V12][v12-sponsor] [V13][v13-sponsor] [V14][v14-sponsor] [V15][v15-sponsor] [V16, 01:54][v16-depot] [V16, 32:57][v16-posthog] [V17, 01:20][v17-sponsor] [V18, 01:53][v18-sponsor]
+Your clarification on **2026-10-03** excludes sponsorship from consideration, including earlier videos. These segments contribute no tool, model, harness, or research recommendations: **V1 at 01:32**, **V2 at 01:36**, **V4 from 04:42 to 06:14**, **V5 from 02:16 to 03:40**, **V6 from 01:50 to 03:15**, **V7 from 01:32 to 02:50** (Browserbase and Stagehand), **V8 from 02:07 to 03:29** (General Translation), **18:54 to 20:37** (CodeAF by AgentField) and **44:56 to 47:02** (Paper, including its Sonnet 5.5 demo), **V9 from 02:10 to 03:01** (WorkOS), **V10 from 04:42 to 06:51** (Infisical), **V11 from 01:25 to 03:39** (Blacksmith), **V12 from 01:03 to 02:21** (WorkOS, including the Opus MCP-auth tweet lead-in), **V13 from 01:19 to 02:45** (CodeRabbit), **V14 from 01:34 to 02:39** (WorkOS), **V15 from 04:17 to 06:04** (Firecrawl), **V16 from 01:54 to 03:26** (Depot) and **32:57 to 34:22** (PostHog), **V17 from 01:20 to 02:40** (Parallel), **V18 from 01:53 to 04:12** (Blacksmith) and **V19 from 04:20 to 06:13** (Grokbot). Non-sponsored model experience elsewhere in each video remains eligible. [V1][v1-sponsor] [V2][v2-sponsor] [V4][v4-sponsor] [V5][v5-sponsor] [V6][v6-sponsor] [V7][v7-sponsor] [V8][v8-sponsor] [V9][v9-sponsor] [V10][v10-sponsor] [V11][v11-sponsor] [V12][v12-sponsor] [V13][v13-sponsor] [V14][v14-sponsor] [V15][v15-sponsor] [V16, 01:54][v16-depot] [V16, 32:57][v16-posthog] [V17, 01:20][v17-sponsor] [V18, 01:53][v18-sponsor] [V19, 04:20][v19-sponsor]
 
 ## Source order and what changed
 
@@ -567,6 +578,7 @@ V1 and V2 have the same publication date. YouTube metadata supplies these UTC pu
 | **V16** | [Astra 6.3 Blew Us Away (Nerd Snipe, Theo and Ben)](https://www.youtube.com/watch?v=FKKO0O7DjZA&t=2116s) | 2026-12-12, **21:26:55** | 1:15:41 | Neon for skills, Astra as lead, compaction risks and narrated feedback |
 | **V17** | [This Might Change Computers Forever (Theo)](https://www.youtube.com/watch?v=UJMrCTgJi0I) | 2026-12-15, **13:00:20** | 25:09 | Time-limited prioritization, voice handoffs and shared-screen privacy |
 | **V18** | [The Last Model Tier List of 2026 (I hope) (Theo)](https://www.youtube.com/watch?v=B8VvqTBBnYE) | 2026-12-16, **13:00:17** | 29:40 | Neon reviews Astra, Opus handles long builds, Sonnet generates thread titles |
+| **V19** | [Everything You Need to Know to Get the Most Out of Astra 6.3 (Ben Davis)](https://www.youtube.com/watch?v=LbnJ0JWbL-k) | 2026-12-17, **19:03:31** | 23:41 | Adds High planning before Persistent execution, side chats, recovery and recorded feedback |
 
 **V3 status:** ignored at your request on 2026-10-03, rather than queued for future subtitle processing. No recommendations from it are used. Your earlier clarification—that it was recorded before Sol 6.1 was released—is retained solely as source-registration history. The local transcription attempt was stopped and its temporary files removed on 2026-10-01.
 
@@ -598,12 +610,14 @@ V1 and V2 have the same publication date. YouTube metadata supplies these UTC pu
 
 **V18 recording context.** Theo filmed after trying Astra 6.3. The final board supersedes provisional placements. Review fallback order, the boundary between timed runs and long builds, and exact effort settings are workflow choices. [V18, 26:06][v18-final]
 
+**V19 recording context.** Ben describes his own Astra 6.3 runs and a community animation example. The full English auto-captions and YouTube metadata establish the spoken recommendations, publication time and duration. I did not inspect video frames.
+
 | Topic | Earlier advice | Current governing recommendation |
 | --- | --- | --- |
 | Daily coding, implementation and plans | Opus, then Neon in V9–V13 | **GPT-6.3 Astra / High** with Neon as the first fallback for building and product plans. [V14, 07:09][v14-default] [V14, 09:28][v14-plan] |
 | Skills and technical writing | V14 grouped writing under Astra. | **Neon High** for skills and technical guides. Astra High keeps creative planning. [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] |
 | Coordination | V15 described separate production threads. | **Astra High** leads with full context. Delegate where specialization, independence or parallel execution helps. [V16, 1:07:15][v16-lead] |
-| Sustained execution | V15 reported successful timed runs. | **Astra 6.3 Persistent** for timed work without a more specific route. Check for early stops after compaction. [V15, 07:53][v15-budget] [V16, 22:00][v16-stop] |
+| Sustained execution | V15–V16 covered timed runs and early stops. | Plan on **Astra High**. Use **Persistent** when supported for explicitly requested timed work without a more specific route. Recheck progress after compaction. [V15, 07:53][v15-budget] [V16, 22:00][v16-stop] [V19, 16:51][v19-high-to-persistent] |
 | Opus thinking level | Earlier guide inferred Medium/High; V4: Ben’s Extra High. | **High**, Theo’s explicit everyday setting. Medium for bounded lookups (suggested); Extra High for check-heavy work; never Low or Max. [V7, 07:48][v7-high] [V7, 13:10][v7-xhigh] |
 | Investigation | Sol, then Opus High from V7 | **GPT-6.3 Astra / High**, with Opus High as fallback. [V14, 22:18][v14-investigate] |
 | Review assistant | V12–V17 used Opus for GPT and Gemini work. | **Neon Extra High** reviews GPT and Claude work. **Opus High** reviews Gemini work and backs up Neon for GPT work only. Retain the V12 scope and evidence checks. [V18, 23:19][v18-review] [V12, 10:03][v12-stop-reviews] |
@@ -688,6 +702,8 @@ Source update: **2026-12-08: V12 incorporated (Theo, “Stop Trusting Gpt 6.2”
 **15 December 2026.** V17 adds guidance on prioritizing work within a time limit and protecting private windows during screen sharing. Separately, the user retired Sol from all active routes and chose Astra 6.3 High for computer use.
 
 **16 December 2026.** V18 changes GPT review, long builds, batch automation and thread titles. Checked T3 Code, the local Codex catalog and the [Claude model list](https://platform.claude.com/docs/en/models/overview).
+
+**17 December 2026.** V19 adds planning on High before timed Persistent runs, side chats, recovery and recorded feedback. Theo’s routes remain in place. Checked T3 Code, the local Codex catalog and the [Claude model list](https://platform.claude.com/docs/en/models/overview).
 
 [v1-opening]: https://www.youtube.com/watch?v=8WbW_n95wc4&t=0s
 [v1-sponsor]: https://www.youtube.com/watch?v=8WbW_n95wc4&t=92s
@@ -1315,3 +1331,27 @@ Source update: **2026-12-08: V12 incorporated (Theo, “Stop Trusting Gpt 6.2”
 [v18-persistent]: https://www.youtube.com/watch?v=B8VvqTBBnYE&t=1570s
 [v18-pair]: https://www.youtube.com/watch?v=B8VvqTBBnYE&t=1633s
 [v18-fable]: https://www.youtube.com/watch?v=B8VvqTBBnYE&t=1735s
+
+[v19-opening]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=0s
+[v19-quota]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=86s
+[v19-system]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=221s
+[v19-sponsor]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=260s
+[v19-end-state]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=421s
+[v19-context-cap]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=511s
+[v19-limits]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=557s
+[v19-budget]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=660s
+[v19-monitor]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=710s
+[v19-recovery]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=760s
+[v19-subagent-cap]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=789s
+[v19-side-chat]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=819s
+[v19-spinoff]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=877s
+[v19-audio]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=942s
+[v19-brain-dump]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=991s
+[v19-high-to-persistent]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1011s
+[v19-plan-feedback]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1021s
+[v19-medium-feedback]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1044s
+[v19-animation]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1110s
+[v19-dungeon-compare]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1162s
+[v19-dungeon-build]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1202s
+[v19-playthrough]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1221s
+[v19-verify]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1318s
