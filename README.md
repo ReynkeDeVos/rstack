@@ -6,6 +6,7 @@ My setup for Codex, Claude Code, and Antigravity.
 
 - `global/AGENTS.md`: user-wide instructions for all three tools
 - `skills/ai-workflow`: which model and thinking level each task gets, plus the cross-review before merge
+- [`skills/catch-up`](skills/catch-up/SKILL.md) checks an old thread against current work when you say “catch me up”. It recommends whether to continue or drop it. Rebasing, pushing and cleanup require explicit requests. Inspired by [Theo’s catch-up skill](https://github.com/t3dotgg/tstack/tree/main/skills/catch-up).
 - `skills/modernize-web-project`: audit a JS/TS web project against the current Node LTS and the latest TypeScript (e18e, oxlint, Tailwind canonical classes) and propose changes
 - `docs/model-guide.md`: the evidence behind the `ai-workflow` routes, source by source, with timestamps
 - `docs/cross-harness-subagents-research.md`: how Claude Code, Codex and T3 Code hand work to each other
@@ -17,7 +18,7 @@ My setup for Codex, Claude Code, and Antigravity.
 | `mattpocock-skills` | `mattpocock/skills` | ✓ | ✓ | ✓ |
 | `ponytail` | `DietrichGebert/ponytail` | ✓ | ✓ | ✓ |
 
-Skills outside plugins: the two above, `impeccable` (`pbakaus/impeccable`, installed globally via the `impeccable` CLI), `find-skills` (skills.sh), and `omarchy`, `omarchy-app`, `diagnose-crash`, `superwhisper`, which Omarchy and Superwhisper link in themselves. Codex also has OpenAI's own plugins from the app, and Antigravity has Google's `modern-web-guidance-plugin`.
+Alongside the skills in this repo, I install `impeccable` (`pbakaus/impeccable`, installed globally via the `impeccable` CLI) and `find-skills` (skills.sh). Omarchy and Superwhisper link in `omarchy`, `omarchy-app`, `diagnose-crash` and `superwhisper` themselves. Codex also has OpenAI's own plugins from the app, and Antigravity has Google's `modern-web-guidance-plugin`.
 
 Skill packs go in as plugins, never also via `skills add`, so nothing loads twice.
 
