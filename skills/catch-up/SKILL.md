@@ -5,7 +5,7 @@ description: Checks whether earlier work still matters and recommends the next s
 
 # Catch up
 
-Give the user a 15-second briefing. “Catch up” alone authorizes inspection only. Carry out additional actions only when the user explicitly requests them.
+Give the user a 15-second briefing. "Catch up" alone authorizes inspection only. Carry out additional actions only when the user explicitly requests them.
 
 ## Check what changed
 
@@ -16,15 +16,16 @@ Give the user a 15-second briefing. “Catch up” alone authorizes inspection o
 
 ## Brief the user
 
-Aim for 60 words total. Skip commit logs, code excerpts and repeated context. Keep prior holds in place.
+Aim for 60 words total. Skip commit logs, code excerpts and repeated context.
 
-- Lead with **Drop** only when evidence shows the goal is satisfied, obsolete or fully covered elsewhere. Otherwise recommend **Continue**.
+- Lead with **Hold** if a prior pause still applies or missing evidence prevents a decision. Say what would unblock it.
+- Otherwise recommend **Drop** when the goal is satisfied, obsolete or fully covered elsewhere, or **Continue** when work remains.
 - Explain what changed and why it matters. Link the strongest evidence. Mention only blockers, checks or unknowns that affect the decision.
 - End with one concrete next step or decision.
 
 ## When the user asks for action
 
 - **Continue.** Before rebasing, verify the task branch, current base and whether the implementation still fits. Stop for dirty work or a needed redesign. On conflict, abort only the rebase you started. Check `git range-diff` for lost changes and require focused checks to pass before any requested push. For an explicitly authorized remote rewrite, use `--force-with-lease` pinned to the verified pre-rebase remote head. Stop if it contains unaccounted changes or the lease fails.
-- **Drop.** Close only the task's own obsolete PRs or issues. Keep shared issues open while a replacement is pending. Get explicit permission for any handoff comment. Clean up only resources started by this task, verified by recorded ID and current ownership. Preserve user edits and shared resources. Settle the thread only if requested, supported and all requested cleanup succeeded.
+- **Drop.** Close only this task's own obsolete PRs or issues. Preserve user edits and shared resources. Before removing a branch, worktree or process, verify its exact identity and that this task created it. Archive or settle the thread only if requested and all requested cleanup succeeded.
 
 Report what actually changed, which checks ran and anything left unresolved.

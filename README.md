@@ -6,7 +6,7 @@ My setup for Codex, Claude Code, and Antigravity.
 
 - `global/AGENTS.md`: user-wide instructions for all three tools
 - `skills/ai-workflow`: which model and thinking level each task gets, plus the cross-review before merge
-- [`skills/catch-up`](skills/catch-up/SKILL.md) checks an old thread against current work when you say “catch me up”. It recommends whether to continue or drop it. Rebasing, pushing and cleanup require explicit requests. Inspired by [Theo’s catch-up skill](https://github.com/t3dotgg/tstack/tree/main/skills/catch-up).
+- [`skills/catch-up`](skills/catch-up/SKILL.md) adapts [Theo's skill](https://github.com/t3dotgg/tstack/tree/main/skills/catch-up) to recommend whether to continue, hold or drop earlier work when you say "catch me up". Actions require an explicit request.
 - `skills/modernize-web-project`: audit a JS/TS web project against the current Node LTS and the latest TypeScript (e18e, oxlint, Tailwind canonical classes) and propose changes
 - `docs/model-guide.md`: the evidence behind the `ai-workflow` routes, source by source, with timestamps
 - `docs/cross-harness-subagents-research.md`: how Claude Code, Codex and T3 Code hand work to each other
