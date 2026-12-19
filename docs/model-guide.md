@@ -1,6 +1,6 @@
 # AI model and thinking-level guide
 
-Updated **17 December 2026** with [Ben Davis’s Astra 6.3 workflow guide][v19-opening]. [Theo’s model tier list][v18-list] continues to govern routes where they differ. Choose **GPT-6.3 Astra / High** with Standard service to lead, investigate, build, plan products and design interfaces. Choose **Gemini 4 Neon / High** to write skills, agent instructions and technical documentation. Keep **Neon / Extra High** for performance targets and substantial code reduction. Theo explicitly chose Neon for skills. High for that work is our starting point. [V14, 07:09][v14-default] [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] [V16, 43:44][v16-perf]
+Updated **19 December 2026** with [Theo’s swarm workflow][v20-tasks]. [His model tier list][v18-list] still guides individual tasks. Choose **GPT-6.3 Astra / High** with Standard service to lead, investigate, build, plan products and design interfaces. Choose **Gemini 4 Neon / High** to write skills, agent instructions and technical documentation. Keep **Neon / Extra High** for performance targets and substantial code reduction. Theo explicitly chose Neon for skills. High for that work is our starting point. [V14, 07:09][v14-default] [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] [V16, 43:44][v16-perf]
 
 **Independent review.** Theo now asks Neon to review Astra’s work. Neon can take speculative suggestions too literally when it builds, so keep Astra out of independent reviews. Use Neon Extra High for GPT and Claude work and Opus High for Gemini work. The [workflow skill](../skills/ai-workflow/SKILL.md#cross-review-before-merge) defines the evidence, review limits and fallback order. [V18, 23:19][v18-review] [V14, 05:36][v14-noise]
 
@@ -10,7 +10,7 @@ Updated **17 December 2026** with [Ben Davis’s Astra 6.3 workflow guide][v19-o
 
 **Previous workflow (V5/V6, superseded 14 November):** Opus 5.5 / Extra High leads implementation; GPT-6.1 Sol / High supplies independent audit and difficult investigation; Haiku 5.5 / Medium handles bounded supporting work. V5 restores Theo’s Opus-builder/Sol-auditor pairing and adds Haiku for collecting evidence, categorizing, and trying candidates with an objective check. It supersedes V4’s Sol-first coding default under your recency rule. Opus Extra High carries forward Ben’s compatible explicit setting; Sol and Haiku levels are suggested. Sol Medium remains a useful existing setup for bounded work and the practical starting point for general questions. V6 leaves this trio in place and adds **Fable 5.2 / High** as a read-only advisor when a run is stuck or a problem is hard and open-ended; Fable does not replace Opus as the builder. [V6, 07:43][v6-daily-driver] [V6, 36:43][v6-mcp] [V6, 46:42][v6-verdict] [V5, 31:31][v5-coding] [V5, 38:28][v5-audit] [V5, 39:07][v5-final-pairing] [V4, 17:27][v4-effort]
 
-I checked V14–V19 against full English auto-captions and YouTube publication metadata. I inspected Theo’s model picker in V14 and selected frames in V16, including the game and UI variants. I checked the V18 title experiment and final tier list on screen. Earlier sources retain their original versions and recording context below. V3 remains excluded.
+I checked V14–V20 against full English auto-captions and YouTube publication metadata. I inspected Theo’s model picker in V14 and selected frames in V16, including the game and UI variants. I checked the V18 title experiment and final tier list on screen. Earlier sources retain their original versions and recording context below. V3 remains excluded.
 
 ## What determines the recommendations
 
@@ -25,7 +25,7 @@ I checked V14–V19 against full English auto-captions and YouTube publication m
 - **Sponsor segments are excluded.** Their endorsements, demonstrations, and product claims do not inform the chooser, tool recommendations, research workflow, or skill handoffs. This applies to earlier videos too.
 - **Inferences stay visible.** When the videos do not establish a winner or a task-specific thinking level, identify the recommendation as a starting hypothesis rather than attributing it to Theo or Ben.
 
-Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis supplied V4, V10, V15 and V19. V8 and V16 are joint episodes. The [source table](#source-order-and-what-changed) records publication order.
+Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17, V18 and V20. Ben Davis supplied V4, V10, V15 and V19. V8 and V16 are joint episodes. The [source table](#source-order-and-what-changed) records publication order.
 
 ## Choose by task
 
@@ -46,7 +46,7 @@ Theo supplied V1, V2, V5, V6, V7, V9, V11, V12, V13, V14, V17 and V18. Ben Davis
 | Text categorization without reasoning or image input | **Jev**, as a specialized decision model | No chat-style thinking level assigned | Theo suggests Jev for text categorization without reasoning; if vision is required with reasoning off, he tentatively prefers GPT-6 Luna. Ben also plans to use Jev as a fast decision model to drive his custom robot between destinations picked by a slower model (V10). This does not promote either to coding lead or everyday Q&A. [V5, 11:09][v5-classification] [V10, 08:15][v10-jev] [Jev identity][jev-docs] |
 | Write or revise skills, agent instructions, system prompts, technical docs or how-tos | **Gemini 4 Neon** | **High**, suggested | Theo prefers Neon for instructions that different models can follow. Ben favors it for technical writing. Fall back to Astra High, then Opus High. [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] |
 | Write a product plan, proposal, announcement or feature explanation | **GPT-6.3 Astra** | **High** | Ben values Astra’s questions during creative planning. Theo shows a research-based HTML announcement. Neon High remains the fallback. [V16, 18:02][v16-technical] [V14, 09:28][v14-plan] [V9, 21:20][v9-plan-prompt] |
-| Coordinate work across agents | **GPT-6.3 Astra** | **High** | Keep the goal and original evidence with the lead. Delegate for specialist expertise, independent checks or parallel work. [V16, 55:00][v16-overhead] [V16, 1:07:15][v16-lead] |
+| Coordinate work across agents | **GPT-6.3 Astra** by default | **High** | Keep the goal and original evidence with the lead. For a swarm, use the primary task’s model and effort for the lead and builders. [V16, 1:07:15][v16-lead] [V20, 11:08][v20-family] |
 | Turn ambiguous requirements into an implementation plan | **GPT-6.3 Astra** | **High** | Agree on the end state. Check which constraints are real and whether the work needs a staged rollout. [V15, 21:25][v15-plan] [V19, 07:01][v19-end-state] [V19, 09:17][v19-limits] [V19, 16:51][v19-high-to-persistent] |
 | Diagnose regressions or investigate architecture | **GPT-6.3 Astra** | **High** | Ask for a causal explanation, evidence and a check. Opus High is the first fallback. [V14, 22:18][v14-investigate] |
 | A run is stuck: two attempts at the same problem failed, it keeps circling one decision, or work keeps circling before it ships | **Fable 5.2** takes the work over; when Fable is unavailable or out of quota, **Opus 5.5** (or **Gemini 4 Neon** if Opus is the stuck model or unavailable) | **High** (**Extra High** for the hardest Fable problems or Neon fallback), suggested | V6: Fable cut through hours of MCP back-and-forth. V7: Fable verified Opus’s test environment and found the problem Opus had missed, cutting data over the wire about 150x; and when Opus kept finding more to do, Fable audited the work, said it was fine, and everything it called good to merge was. V8: Theo uses it to push work stuck at the last 10% over the line, and Ben brings it out as the atomic bomb when every model keeps producing nonsense. V11 also shows Fable missing a symptom because it benchmarked cold launch instead of warm reopen, and then distilling Neon’s +36k LOC exploratory spike into a ~300 LOC mergeable PR. Fable lets nitpicks slide, makes some wrong claims and calls work done without running checks, so check its answer and run the checks on any fix it makes. Without Fable, switching families (Opus ↔ Neon, with Neon verifying every claim) provides fresh eyes. [V11, 15:58][v11-fable-bench] [V11, 17:01][v11-distill] [V8, 43:12][v8-last-ten] [V8, 42:51][v8-atomic] [V8, 34:14][v8-unverified] [V6, 36:43][v6-mcp] [V7, 29:37][v7-fable-verify] [V7, 30:19][v7-fable-env] [V7, 39:35][v7-merge-audit] [V7, 40:41][v7-good-to-merge] [V6, 38:46][v6-autonomy] |
@@ -237,7 +237,11 @@ Browsing, a dedicated Deep Research workflow, and thinking effort are separate c
 
 ## Delegate side tasks and automate bulk analysis
 
-**Astra 6.3 / High leads with the full context.** Use a specialist when its expertise matters, split genuinely independent work or get the required cross-family review. Routing a straightforward implementation through another model can cost more in briefing and corrections than doing it directly. Give reviewers the original request and evidence so they can challenge the builder’s assumptions. [V16, 55:00][v16-overhead] [V16, 1:07:15][v16-lead] [V16, 1:07:43][v16-frame]
+**Astra 6.3 / High normally leads with the full context.** Use a specialist when its expertise matters, split genuinely independent work or get the required cross-family review. Routing a straightforward implementation through another model can cost more in briefing and corrections than doing it directly. Give reviewers the original request and evidence so they can challenge the builder’s assumptions. [V16, 55:00][v16-overhead] [V16, 1:07:15][v16-lead] [V16, 1:07:43][v16-frame]
+
+**When to use a swarm.** A repository-wide search for bottlenecks can uncover many independent fixes. A single difficult regression usually needs one builder. For open-ended parallel work, [choose the lead and builders together](../skills/ai-workflow/SKILL.md#parallel-execution). Our defaults are Astra High for general engineering, Neon Extra High for performance and Opus High for long implementations. Use scripts first for bulk analysis. These pairings apply our existing routes to Theo’s same-family advice. [V20, 02:24][v20-tasks] [V20, 11:08][v20-family]
+
+**When several PRs are ready for assessment.** [Rank the requested batch](../skills/ai-workflow/SKILL.md#reviewing-a-batch-of-prs) by user benefit and shipping risk. A small saving on every search may matter more than a large saving on a rare folder load. Require the usual evidence for each PR and separate the recommendation from permission to act. [V20, 15:52][v20-risk] [V20, 19:11][v20-frequency]
 
 **Side tasks go to Opus 5.5 / Medium (suggested).** Locating files, reading logs or specified documentation, and collecting facts for a lead run on an Opus subagent. V7: Theo would never use Haiku for a side task, and rejects Anthropic’s framing that Haiku or Sonnet subagents should search files, read logs, or summarize. Anthropic’s reasoning (“keep small models on work where a mistake is cheap to spot”) is recorded as provider guidance; Theo’s hands-on view governs. The Medium level is this guide’s inference; raise it to High if the subagent stops before the question is answered. [V7, 11:18][v7-haiku] [V7, 14:48][v7-addy-table] [Claude model guide][claude-dev-models]
 
@@ -544,13 +548,23 @@ Ben describes running Astra 6.3 across several machines. His multi-day rollout s
 - **Feedback across threads.** To conserve Codex quota, Ben used Opus for a timeline and Fable for a plan. He shared the plan’s thread link with Astra **Medium**, answered its questions by voice and sent the feedback to Fable for implementation. This single example leaves the independent review rules unchanged. [V19, 01:26][v19-quota] [V19, 17:01][v19-plan-feedback] [V19, 17:24][v19-medium-feedback]
 - **Verify with recordings.** Ben cites another developer’s motion reference videos as a way to improve animation. For his own game project he found Astra 6.3’s dungeon more playable than 6.2’s, but the first version lacked depth. He narrated playthroughs to point out simple puzzles and missing backtracking. After several passes he liked the result and still wanted more polish before shipping. [V19, 18:30][v19-animation] [V19, 19:22][v19-dungeon-compare] [V19, 20:02][v19-dungeon-build] [V19, 20:21][v19-playthrough] [V19, 21:58][v19-verify]
 
+### V20 · Theo, /swarm is amazing (kinda)
+
+Theo reports landing 138 PRs from one T3 Code performance search. He started with GPT-6.3 Astra on Ultra, found image decoding and thread resumption improvements, then asked Neon Extra High to search independently for opportunities the first pass missed. This example establishes neither a required worker count nor a default effort level. [V20, 04:31][v20-search] [V20, 20:22][v20-neon] [V20, 21:09][v20-results]
+
+- **Choose independent work.** Theo lets discoveries determine the number of workers. Planning, early design and individual complex bugs benefit less. He encodes repeatable checks in workflows and avoids a dedicated swarm skill or fixed job titles. [V20, 02:24][v20-tasks] [V20, 22:03][v20-count] [V20, 22:34][v20-roles]
+- **Verify in the right environment.** CPU, memory, representative data and access to target platforms limit useful parallelism. Theo uses remote machines and simulators, asks for recordings of visible changes and keeps two-way contact with workers so the lead knows when results arrive. [V20, 06:16][v20-tools] [V20, 07:32][v20-platforms] [V20, 09:11][v20-updates]
+- **Build within one family and seek independent feedback.** Theo reports good results with Opus, Fable, Neon and Astra. His PR sweep uses Astra 6.3, Fable 5.2 and Neon and allows unanimous low-risk merges and obsolete PR closures. We retain one eligible cross-family reviewer, the Fable quota safeguard and the exclusion of Astra from independent reviews. Merging and closing each require user authorization. [V20, 11:08][v20-family] [V20, 16:44][v20-panel] [V20, 23:50][v20-models]
+- **Compare results.** Theo asks whether the benefit justifies the complexity and what could go wrong if shipped now. Green checks alone give insufficient evidence. His first pass prioritized six of ten PRs, held three and identified one duplicate. He later questioned the ranking because the chart ignored frequency of use. [V20, 14:17][v20-feedback] [V20, 15:52][v20-risk] [V20, 17:58][v20-batch] [V20, 19:11][v20-frequency]
+- **Limit rollout impact.** Theo tests locally and uses a nightly channel before stable release. He also suggests gradual rollouts and feature flags when many changes land together. [V20, 25:01][v20-rollout]
+
 ### Ben’s earlier reported reaction
 
 V2 reports Ben finding Sol more dependable than Astra’s inconsistent behavior. That remains second-hand historical context; V4 supplies his direct, fuller Sol 6.1 review. V14 and V15 address the newer Astra generation. [V2, 11:59][v2-ben] [V4, 19:31][v4-workhorse]
 
 ### Excluded sponsor segments
 
-Your clarification on **2026-10-03** excludes sponsorship from consideration, including earlier videos. These segments contribute no tool, model, harness, or research recommendations: **V1 at 01:32**, **V2 at 01:36**, **V4 from 04:42 to 06:14**, **V5 from 02:16 to 03:40**, **V6 from 01:50 to 03:15**, **V7 from 01:32 to 02:50** (Browserbase and Stagehand), **V8 from 02:07 to 03:29** (General Translation), **18:54 to 20:37** (CodeAF by AgentField) and **44:56 to 47:02** (Paper, including its Sonnet 5.5 demo), **V9 from 02:10 to 03:01** (WorkOS), **V10 from 04:42 to 06:51** (Infisical), **V11 from 01:25 to 03:39** (Blacksmith), **V12 from 01:03 to 02:21** (WorkOS, including the Opus MCP-auth tweet lead-in), **V13 from 01:19 to 02:45** (CodeRabbit), **V14 from 01:34 to 02:39** (WorkOS), **V15 from 04:17 to 06:04** (Firecrawl), **V16 from 01:54 to 03:26** (Depot) and **32:57 to 34:22** (PostHog), **V17 from 01:20 to 02:40** (Parallel), **V18 from 01:53 to 04:12** (Blacksmith) and **V19 from 04:20 to 06:13** (Grokbot). Non-sponsored model experience elsewhere in each video remains eligible. [V1][v1-sponsor] [V2][v2-sponsor] [V4][v4-sponsor] [V5][v5-sponsor] [V6][v6-sponsor] [V7][v7-sponsor] [V8][v8-sponsor] [V9][v9-sponsor] [V10][v10-sponsor] [V11][v11-sponsor] [V12][v12-sponsor] [V13][v13-sponsor] [V14][v14-sponsor] [V15][v15-sponsor] [V16, 01:54][v16-depot] [V16, 32:57][v16-posthog] [V17, 01:20][v17-sponsor] [V18, 01:53][v18-sponsor] [V19, 04:20][v19-sponsor]
+Your clarification on **2026-10-03** excludes sponsorship from consideration, including earlier videos. These segments contribute no tool, model, harness, or research recommendations: **V1 at 01:32**, **V2 at 01:36**, **V4 from 04:42 to 06:14**, **V5 from 02:16 to 03:40**, **V6 from 01:50 to 03:15**, **V7 from 01:32 to 02:50** (Browserbase and Stagehand), **V8 from 02:07 to 03:29** (General Translation), **18:54 to 20:37** (CodeAF by AgentField) and **44:56 to 47:02** (Paper, including its Sonnet 5.5 demo), **V9 from 02:10 to 03:01** (WorkOS), **V10 from 04:42 to 06:51** (Infisical), **V11 from 01:25 to 03:39** (Blacksmith), **V12 from 01:03 to 02:21** (WorkOS, including the Opus MCP-auth tweet lead-in), **V13 from 01:19 to 02:45** (CodeRabbit), **V14 from 01:34 to 02:39** (WorkOS), **V15 from 04:17 to 06:04** (Firecrawl), **V16 from 01:54 to 03:26** (Depot) and **32:57 to 34:22** (PostHog), **V17 from 01:20 to 02:40** (Parallel), **V18 from 01:53 to 04:12** (Blacksmith), **V19 from 04:20 to 06:13** (Grokbot) and **V20 from 01:21 to 02:24** (Depot). Non-sponsored model experience elsewhere in each video remains eligible. [V1][v1-sponsor] [V2][v2-sponsor] [V4][v4-sponsor] [V5][v5-sponsor] [V6][v6-sponsor] [V7][v7-sponsor] [V8][v8-sponsor] [V9][v9-sponsor] [V10][v10-sponsor] [V11][v11-sponsor] [V12][v12-sponsor] [V13][v13-sponsor] [V14][v14-sponsor] [V15][v15-sponsor] [V16, 01:54][v16-depot] [V16, 32:57][v16-posthog] [V17, 01:20][v17-sponsor] [V18, 01:53][v18-sponsor] [V19, 04:20][v19-sponsor] [V20, 01:21][v20-sponsor]
 
 ## Source order and what changed
 
@@ -579,6 +593,7 @@ V1 and V2 have the same publication date. YouTube metadata supplies these UTC pu
 | **V17** | [This Might Change Computers Forever (Theo)](https://www.youtube.com/watch?v=UJMrCTgJi0I) | 2026-12-15, **13:00:20** | 25:09 | Time-limited prioritization, voice handoffs and shared-screen privacy |
 | **V18** | [The Last Model Tier List of 2026 (I hope) (Theo)](https://www.youtube.com/watch?v=B8VvqTBBnYE) | 2026-12-16, **13:00:17** | 29:40 | Neon reviews Astra, Opus handles long builds, Sonnet generates thread titles |
 | **V19** | [Everything You Need to Know to Get the Most Out of Astra 6.3 (Ben Davis)](https://www.youtube.com/watch?v=LbnJ0JWbL-k) | 2026-12-17, **19:03:31** | 23:41 | Adds High planning before Persistent execution, side chats, recovery and recorded feedback |
+| **V20** | [/swarm is amazing (kinda) (Theo)](https://www.youtube.com/watch?v=XR8DKGE-fMM) | 2026-12-19, **01:23:06** | 26:28 | Same-family builders, independent verification and batch PR ranking |
 
 **V3 status:** ignored at your request on 2026-10-03, rather than queued for future subtitle processing. No recommendations from it are used. Your earlier clarification—that it was recorded before Sol 6.1 was released—is retained solely as source-registration history. The local transcription attempt was stopped and its temporary files removed on 2026-10-01.
 
@@ -612,11 +627,14 @@ V1 and V2 have the same publication date. YouTube metadata supplies these UTC pu
 
 **V19 recording context.** Ben describes his own Astra 6.3 runs and a community animation example. The full English auto-captions and YouTube metadata establish the spoken recommendations, publication time and duration. I did not inspect video frames.
 
+**V20 recording context.** I checked the English auto-captions, publication metadata and selected frames showing the benchmarks and PR sweep instructions. The PR count is Theo’s report. The chosen effort levels and review policy are local decisions.
+
 | Topic | Earlier advice | Current governing recommendation |
 | --- | --- | --- |
 | Daily coding, implementation and plans | Opus, then Neon in V9–V13 | **GPT-6.3 Astra / High** with Neon as the first fallback for building and product plans. [V14, 07:09][v14-default] [V14, 09:28][v14-plan] |
 | Skills and technical writing | V14 grouped writing under Astra. | **Neon High** for skills and technical guides. Astra High keeps creative planning. [V16, 17:28][v16-skills] [V16, 18:02][v16-technical] |
-| Coordination | V15 described separate production threads. | **Astra High** leads with full context. Delegate where specialization, independence or parallel execution helps. [V16, 1:07:15][v16-lead] |
+| Coordination | V16 favored Astra High as lead. | Keep Astra High as the default. For swarms, prefer the primary task’s model family for coordination and implementation. [V16, 1:07:15][v16-lead] [V20, 11:08][v20-family] |
+| Batch PR review | V18 covered individual reviews. | Rank benefit and risk separately. Keep existing reviewer routes, per-PR limits and merge permissions. [V20, 15:52][v20-risk] |
 | Sustained execution | V15–V16 covered timed runs and early stops. | Plan on **Astra High**. Use **Persistent** when supported for explicitly requested timed work without a more specific route. Recheck progress after compaction. [V15, 07:53][v15-budget] [V16, 22:00][v16-stop] [V19, 16:51][v19-high-to-persistent] |
 | Opus thinking level | Earlier guide inferred Medium/High; V4: Ben’s Extra High. | **High**, Theo’s explicit everyday setting. Medium for bounded lookups (suggested); Extra High for check-heavy work; never Low or Max. [V7, 07:48][v7-high] [V7, 13:10][v7-xhigh] |
 | Investigation | Sol, then Opus High from V7 | **GPT-6.3 Astra / High**, with Opus High as fallback. [V14, 22:18][v14-investigate] |
@@ -704,6 +722,8 @@ Source update: **2026-12-08: V12 incorporated (Theo, “Stop Trusting Gpt 6.2”
 **16 December 2026.** V18 changes GPT review, long builds, batch automation and thread titles. Checked T3 Code, the local Codex catalog and the [Claude model list](https://platform.claude.com/docs/en/models/overview).
 
 **17 December 2026.** V19 adds planning on High before timed Persistent runs, side chats, recovery and recorded feedback. Theo’s routes remain in place. Checked T3 Code, the local Codex catalog and the [Claude model list](https://platform.claude.com/docs/en/models/overview).
+
+**19 December 2026.** V20 adds swarm selection and batch PR evaluation. Checked T3 Code, the local Codex catalog and the [Claude model list](https://platform.claude.com/docs/en/models/overview).
 
 [v1-opening]: https://www.youtube.com/watch?v=8WbW_n95wc4&t=0s
 [v1-sponsor]: https://www.youtube.com/watch?v=8WbW_n95wc4&t=92s
@@ -1355,3 +1375,21 @@ Source update: **2026-12-08: V12 incorporated (Theo, “Stop Trusting Gpt 6.2”
 [v19-dungeon-build]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1202s
 [v19-playthrough]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1221s
 [v19-verify]: https://www.youtube.com/watch?v=LbnJ0JWbL-k&t=1318s
+[v20-sponsor]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=81s
+[v20-tasks]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=144s
+[v20-search]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=271s
+[v20-tools]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=376s
+[v20-platforms]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=452s
+[v20-updates]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=551s
+[v20-family]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=668s
+[v20-feedback]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=857s
+[v20-risk]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=952s
+[v20-panel]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1004s
+[v20-batch]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1078s
+[v20-frequency]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1151s
+[v20-neon]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1222s
+[v20-results]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1269s
+[v20-count]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1323s
+[v20-roles]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1354s
+[v20-models]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1430s
+[v20-rollout]: https://www.youtube.com/watch?v=XR8DKGE-fMM&t=1501s

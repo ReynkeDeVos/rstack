@@ -1,6 +1,6 @@
 ---
 name: ai-workflow
-description: Routes each task to its model and thinking level, and gates merging medium and larger pull requests on a cross-model review. Use when spawning or delegating a subagent, handing off a review, getting unstuck on a hard problem or on work that keeps circling before it ships, opening or merging a pull request, or when asked what to prioritize in the time available or which model or thinking level to use.
+description: Routes tasks to models and thinking levels and requires cross-model review before merging medium and larger pull requests. Use when spawning or delegating a subagent, coordinating a swarm, handing off a review, ranking or reviewing a batch of PRs, getting unstuck on a hard problem or on work that keeps circling before it ships, opening or merging a pull request, or when asked what to prioritize in the time available or which model or thinking level to use.
 ---
 
 # AI workflow
@@ -67,6 +67,13 @@ Use these alternatives for missing models or exhausted quota and tell the user i
 
 Astra’s evidence-backed assessment of its own work is useful for deciding when to stop. As an independent reviewer it can send other builders after speculative issues. Keep Astra out of code reviews and review councils.
 
+## Parallel execution
+
+- Reserve swarms for open-ended searches that uncover independent changes, such as finding bottlenecks across a repository. Keep one complex bug, unresolved design decisions and tightly coupled edits with one builder. Use the bulk analysis rule for repeatable work.
+- Choose the swarm lead by the workload’s primary objective. Prefer builders from the lead’s model family. Use other families for independent review, specialist advice and getting unstuck.
+- Before splitting work, check that each worker can run realistic tests, isolate edits and exchange updates with the lead. Let independent findings determine how many workers to use within available compute, quota and the user’s budget.
+- Give each worker an outcome, scope, verification method and stopping condition. Skip fixed personas. The lead tracks progress, resolves overlaps and stalls, and checks the combined result against the original goal.
+
 ## Cross-review before merge
 
 Use the PR opener’s family even if another model edits the branch later. Apply the same routes to independent code reviews by author family. Require Neon to verify every claim against the code with `file:line` evidence. If the primary reviewer is unavailable or out of quota, use only the listed fallback. Block a required review if no eligible reviewer remains.
@@ -84,6 +91,13 @@ Only medium and larger PRs require independent review. A change is **small** whe
 3. The PR is ready to merge only when both the author (from the opener's family) and the independent reviewer report high confidence on the current head commit. The author's confidence rests on evidence it observed this session that covers the final diff; missing proof blocks readiness. A new head commit needs a fresh round unless the commits since the reviewed head are small; then the author's evidence on the new head is enough. Running out of rounds is not approval.
 4. Record the reviewer model that ran, the rounds and both confidences in the PR description: name only the models used; mention fallbacks in chat, never in a PR.
 5. Merge, enable auto-merge or queue the PR only when it is ready and the user asked you to merge it. Otherwise leave it open and report it ready or blocked, with what blocks it.
+
+## Reviewing a batch of PRs
+
+1. Limit the sweep to the requested PRs. For ranking alone, stay read-only. Record each head commit, checks, conflicts and unresolved findings. Flag duplicates, dependencies and incompatible changes.
+2. Rate **user benefit** and **shipping risk** separately as high, medium or low. Require measurements for performance claims. Weigh frequency of use and gains against added complexity. Judge risk from the current diff, even when the underlying bug is severe. Passing checks alone cannot establish low risk.
+3. Rank the PRs and give a reason and next step for each. Group them under **Ready**, **Needs changes**, **Needs a decision** or **Recommend dropping**. Only mark a PR ready when it meets [Cross-review before merge](#cross-review-before-merge), including the small-change exception. Keep review limits per PR across sweeps.
+4. Merge or close only the PRs the user authorized for that action. Recheck affected PRs after related changes land.
 
 ## Settings
 
