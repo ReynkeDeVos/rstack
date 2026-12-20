@@ -83,14 +83,20 @@ Done when every script and config file is either fine or a finding.
 
 ### 5. Code
 
-Lint the audit copy with oxlint from a temporary toolbox, whatever linter the project has. The bundled script configures plugins, type-aware rules, Tailwind v4 canonical classes and modern-syntax rules from `package.json` and prints its choices and notes.
+Lint the audit copy with oxlint from a temporary toolbox, whatever linter the project has. The bundled script configures plugins, type-aware rules, Tailwind v4 canonical classes and modern-syntax rules from `package.json` and prints its choices and notes. For TypeScript projects, the toolbox includes `tsrs` for type-aware linting.
 
 ```sh
 T="$(mktemp -d)"
 cd "$A"
 node <skill-dir>/scripts/oxlint-setup.mjs . "$T"   # prints the plugins it chose, and notes
 (cd "$T" && <pm> install)
-"$T/node_modules/.bin/oxlint" -c "$T/oxlintrc.json" --ignore-pattern '**/*.gen.*'
+(
+  # Oxlint checks the project's own binaries before PATH. Select the toolbox backend explicitly.
+  if [ -x "$T/node_modules/.bin/tsrs-lint" ]; then
+    export OXLINT_TSGOLINT_PATH="$T/node_modules/.bin/tsrs-lint"
+  fi
+  "$T/node_modules/.bin/oxlint" -c "$T/oxlintrc.json" --ignore-pattern '**/*.gen.*'
+)
 ```
 
 - Act on every line in the script's `notes`. In a workspace, lint the root with one `--ignore-pattern` per entry in `rootIgnorePatterns`, then run the setup and oxlint in each child package folder with a fresh toolbox, so every file is linted once under its own package's settings. When Tailwind's entry CSS was not found or is the wrong one, pass it as the third argument and rerun the setup before installing.
@@ -138,7 +144,7 @@ When the user asks for the changes:
 1. Work one category at a time (one package, one script family, one rule), smallest diff first.
 2. For a package e18e can migrate, preview with `npx --yes @e18e/cli migrate <package> --dry-run` and read the diff before running it without `--dry-run`.
 3. After each category, rerun the checks from step 2 that cover it and smoke-test the affected path. If a check that passed before now fails, revert that category and record why the package or pattern stays.
-4. Adding oxlint to the project for good is its own change: save the toolbox's `oxlintrc.json` as `.oxlintrc.json`, make the Tailwind `entryPoint` relative to the project, move `--ignore-pattern` values into `ignorePatterns`, and add the toolbox's `devDependencies` (`oxlint`, plus `oxlint-tsgolint` and `eslint-plugin-better-tailwindcss` when the config uses them) to the project.
+4. Treat adding oxlint permanently as a separate change. Save the toolbox's `oxlintrc.json` as `.oxlintrc.json`, make the Tailwind `entryPoint` relative to the project, move `--ignore-pattern` values into `ignorePatterns`, and add the toolbox's `devDependencies` (`oxlint`, plus `tsrs` and `eslint-plugin-better-tailwindcss` when the config uses them) to the project.
 5. Report what changed, what each check showed, and what you left alone.
 
 For a deeper design critique of the UI, hand off to the `impeccable` skill rather than redesigning here.

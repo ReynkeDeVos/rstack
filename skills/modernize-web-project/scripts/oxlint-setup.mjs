@@ -5,11 +5,6 @@
 import { existsSync, globSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
-// jsPlugins is alpha in oxlint, so these stay pinned; bump them together when updating the skill.
-const OXLINT = "1.94.0";
-const TSGOLINT = "7.0.2007";
-const BETTER_TAILWIND = "4.11.0";
-
 const [projectArg, toolArg, tailwindArg] = process.argv.slice(2);
 if (!projectArg || !toolArg) {
   console.error("Usage: node oxlint-setup.mjs <packageDir> <toolDir> [tailwindEntryCss]");
@@ -138,9 +133,9 @@ const config = {
   rules,
   overrides,
 };
-const toolDeps = { oxlint: OXLINT };
-if (typescript) toolDeps["oxlint-tsgolint"] = TSGOLINT;
-if (tailwindEntry) Object.assign(toolDeps, { "eslint-plugin-better-tailwindcss": BETTER_TAILWIND, tailwindcss: tailwindVersion });
+const toolDeps = { oxlint: "latest" };
+if (typescript) toolDeps.tsrs = "latest";
+if (tailwindEntry) Object.assign(toolDeps, { "eslint-plugin-better-tailwindcss": "latest", tailwindcss: tailwindVersion });
 
 writeFileSync(join(toolDir, "package.json"), JSON.stringify({ private: true, devDependencies: toolDeps }, null, 2) + "\n");
 writeFileSync(join(toolDir, "oxlintrc.json"), JSON.stringify(config, null, 2) + "\n");
