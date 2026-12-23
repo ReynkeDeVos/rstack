@@ -1,0 +1,25 @@
+# Cross-review
+
+[AI workflow](../SKILL.md#cross-review-before-merge) defines which PRs need this and who may merge.
+
+Use the PR opener’s family even if another model edits the branch later. Apply the same routes to independent code reviews by author family. Require Neon and Astra to verify every claim against the code with `file:line` evidence. If the primary reviewer is unavailable or out of quota, use only the listed fallback. Block a required review if no eligible reviewer remains.
+
+| Author family | Independent reviewer | Fallback |
+| --- | --- | --- |
+| GPT | Gemini 4 Neon Extra High | Opus 5.6 High |
+| Claude | Gemini 4 Neon Extra High | GPT-6.3 Astra High |
+| Gemini | Opus 5.6 High | None |
+
+1. Review the branch against its base before opening the PR, or the open PR if one exists. Hand the reviewer the diff range, the user's original request in their words (not your summary), your own design assumptions marked as assumptions to check rather than facts, what is out of scope and the checks to run; the reviewer works read-only and starts no subagents. Ask it to hold the change to its smallest form and to flag code, tests or guards the intent does not need. Ask for each finding in plain English, with its location, concrete trigger, impact, verified evidence and severity: **blocker** (the intended case is wrong), **should** (a real bug callers will hit on a realistic path, within the intent) or **nit** (everything else, including theoretical or speculative edge cases, rare paths, small costs and extra compatibility). Ask for a confidence that the change is ready to merge: high, medium or low.
+2. Judge each finding and its severity yourself; a rare case, speculative edge case, or small cost is a nit whatever its label, except that a concrete, reachable security, permissions, auth, data-loss or concurrency bug (with a realistic trigger path, not a speculative or theoretical race) is at least a should on any path. Fix agreed findings with the smallest change, preferring a deletion or a narrower check over a new lock, cache, helper or option. Answer disagreements with evidence. Decline nits and out-of-scope findings in one line each and list them as follow-ups. If review grew the diff, cut it back before the next round. Push back rather than chasing speculative edge cases or appending copy-pasted test harnesses; if review rounds substantially grow the diff or keep flagging new machinery added only to satisfy earlier review rounds, stop the loop and escalate to the Get unstuck row's model or the user instead of running another round. Stop when both confidences are high or only nits remain; otherwise send a fresh round with the prior findings, your answers and what changed, and later rounds check the changed code and open findings. Count three rounds in total across all pushes (including autonomous runs), five for security, permissions, auth, data-loss or concurrency changes. A finding still disputed after two answers goes to the Get unstuck row's model for a read on whether it matters, then to the user with both sides and that read.
+3. The PR is ready to merge only when both the author (from the opener's family) and the independent reviewer report high confidence on the current head commit. The author's confidence rests on evidence it observed this session that covers the final diff; missing proof blocks readiness. A new head commit needs a fresh round unless the commits since the reviewed head are small; then the author's evidence on the new head is enough. Running out of rounds is not approval.
+4. Record the reviewer model that ran, the rounds and both confidences in the PR description: name only the models used; mention fallbacks in chat, never in a PR.
+
+Astra’s evidence-backed assessment of its own work is useful for deciding when to stop. As an independent reviewer it can send other builders after speculative issues. Use it for code review only as the listed fallback for Claude work, treat its speculative findings as nits and keep it out of review councils.
+
+## Reviewing a batch of PRs
+
+1. Limit the sweep to the requested PRs. For ranking alone, stay read-only. Record each head commit, checks, conflicts and unresolved findings. Flag duplicates, dependencies and incompatible changes.
+2. Rate **user benefit** and **shipping risk** separately as high, medium or low. Require measurements for performance claims. Weigh frequency of use and gains against added complexity. Judge risk from the current diff, even when the underlying bug is severe. Passing checks alone cannot establish low risk.
+3. Rank the PRs and give a reason and next step for each. Group them under **Ready**, **Needs changes**, **Needs a decision** or **Recommend dropping**. Only mark a PR ready when it meets [Cross-review before merge](../SKILL.md#cross-review-before-merge), including the small-change exception. Keep review limits per PR across sweeps.
+4. Merge or close only the PRs the user authorized for that action. Recheck affected PRs after related changes land.

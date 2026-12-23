@@ -18,7 +18,7 @@ My setup for Codex, Claude Code, and Antigravity.
 | `mattpocock-skills` | `mattpocock/skills` | ✓ | ✓ | ✓ |
 | `ponytail` | `DietrichGebert/ponytail` | ✓ | ✓ | ✓ |
 
-Alongside the skills in this repo, I install `impeccable` (`pbakaus/impeccable`, installed globally via the `impeccable` CLI) and `find-skills` (skills.sh). Omarchy and Superwhisper link in `omarchy`, `omarchy-app`, `diagnose-crash` and `superwhisper` themselves. Codex also has OpenAI's own plugins from the app, and Antigravity has Google's `modern-web-guidance-plugin`.
+Alongside the skills in this repo, I install `impeccable` (`pbakaus/impeccable`, installed globally via the `impeccable` CLI) and `find-skills` (skills.sh). Omarchy links in `omarchy` and its `omarchy-*` skills, and Superwhisper links in `superwhisper`. Codex also has OpenAI's own plugins from the app, and Antigravity has Google's `modern-web-guidance-plugin`.
 
 Skill packs go in as plugins, never also via `skills add`, so nothing loads twice.
 
