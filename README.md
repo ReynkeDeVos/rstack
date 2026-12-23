@@ -57,6 +57,19 @@ for plugin in mattpocock-skills@mattpocock ponytail@ponytail; do
   codex plugin add "$plugin"
 done
 
+# Claude Code: keep rarely used skills out of the automatic list (they still run as /name)
+f=~/.claude/settings.json
+[ -s "$f" ] || echo '{}' > "$f"
+jq '.skillOverrides += (["omarchy-browser", "omarchy-computer", "omarchy-phone", "omarchy-make-app", "omarchy-make-game", "omarchy-make-plugin", "omarchy-make-theme", "superwhisper", "find-skills"] | map({(.): "user-invocable-only"}) | add)' "$f" > "$f.new" && mv "$f.new" "$f"
+
+# Codex: turn off ponytail-task-to-pr, whose manual-only flag Codex does not read
+grep -qs 'name = "ponytail:ponytail-task-to-pr"' ~/.codex/config.toml || cat <<'EOF' >> ~/.codex/config.toml
+
+[[skills.config]]
+name = "ponytail:ponytail-task-to-pr"
+enabled = false
+EOF
+
 # Impeccable (global skill + hooks for all three tools)
 aubx impeccable install --providers=claude,codex,antigravity --scope=global
 
