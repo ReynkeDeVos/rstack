@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tune-up"
+  short_description: "Find speed, cost, CI, test and cleanup wins in a repo"
+policy:
+  allow_implicit_invocation: false
