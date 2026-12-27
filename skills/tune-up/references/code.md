@@ -19,9 +19,9 @@ Done when all relevant runtime areas have baseline measurements, both hunting ro
 2. Before building any candidate, assign an independent agent to try to refute it (checking real load impact, cache validity, and side effects). Build only candidates that survive refutation.
 3. Put each surviving win in its own small PR with dedicated before and after measurements.
 4. Hold any change affecting billing, authentication, database migrations, or data deletion for explicit user approval instead of applying or merging it unattended.
-5. Once current ideas are exhausted, ask a fresh agent for additional ways to cut query or infrastructure load and run another round. Stop after two consecutive rounds yield nothing worth shipping, or once the PR budget is used.
+5. Once current ideas are exhausted, ask a fresh agent for additional ways to cut query or infrastructure load and run another round. Stop after two consecutive rounds yield nothing worth shipping, or once its share of the PR budget is used.
 
-Done when every surviving safe win has a measured PR or follow-up, sensitive changes are queued for user approval, and the last rounds came up empty or the PR budget is used.
+Done when every surviving safe win has a measured PR or follow-up, sensitive changes are queued for user approval, and the last rounds came up empty or its share of the PR budget is used.
 
 ## `slop`
 

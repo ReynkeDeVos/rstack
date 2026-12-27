@@ -37,11 +37,11 @@ Done when top tool-call waits are quantified and every worthwhile repo fix has a
 
 1. From the shared transcript pass, pick 5 to 10 recurring failure patterns tied to this repository's instructions, skills, or local tools.
 2. Build a compact, easy-to-edit eval harness that reproduces each failure with the same system prompt, `AGENTS.md`/`CLAUDE.md`, skills, and tools as in real use, grades outcomes automatically, and runs the real coding agent CLI headlessly.
-   - **Sandbox:** run in throwaway checkouts with their Git remotes removed, no GitHub or cloud credentials, and stubs for external writes, because replayed failures may push, close, or deploy.
+   - **Sandbox:** run in separate throwaway clones with their Git remotes removed (a worktree shares its remotes with the user's checkout, so removing them there breaks the user's repo), no GitHub or cloud credentials, and stubs for external writes, because replayed failures may push, close, or deploy.
    - **Cost:** use the subscription login. Unset API key variables such as `ANTHROPIC_API_KEY`, which headless runs would bill instead.
 3. Hold out a subset of cases from tuning so improvements are checked for generalization.
 4. Run every case at least 3 times at baseline and confirm the cases actually fail as observed in real usage; drop or refine any case that already passes reliably. Fewer than 5 remaining cases is fine.
 5. Run at most 3 improvement rounds on repository-local instructions, skills, or tooling (keep global config and skill edits as proposals). Re-run both tuned and held-out cases at least 3 times after each round.
 6. Record baseline and final scores alongside run-to-run variance. Open a PR with the harness whenever its cases reproduce, and include the fixes only when they show a clear gain above the noise.
 
-Done when every verified-failing case has completed baseline measurement and up to 3 tuning rounds (at least 3 repeats each, including held-out cases), and before/after scores with variance are reported. If no case reproduces, report that and stop.
+Done when every verified-failing case has completed baseline measurement and up to 3 tuning rounds (at least 3 repeats each, including held-out cases), and before/after scores with variance are reported. If no case reproduces, report that and end this job.
