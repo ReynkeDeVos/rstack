@@ -31,7 +31,7 @@ Run selected jobs in this order: `history`, `compute`, `tool-calls`, `evals`, `1
 ## Shared rules
 
 - **Routing and PRs:** load `ai-workflow` for model routing, delegation, and cross-review, and `pr` for PR bodies when available.
-- **Isolation:** work inside dedicated Git worktrees and branches cut from the latest remote default branch; leave the user's checkout and default branch untouched. Remove only the worktrees and build directories you created before finishing.
+- **Isolation:** work inside dedicated Git worktrees and branches cut from the latest remote default branch (`evals` cases run in separate clones, see its reference); leave the user's checkout and default branch untouched. Remove only the worktrees and build directories you created before finishing.
 - **PR budget and safety:** open at most 5 PRs per run, or one per job when more than 5 jobs can open one. Put one independent win in each PR. When several jobs run, each job opens only its best PR first; hand out the remaining slots by measured win and risk once every job has run. Build only what fits the budget and list the rest as follow-ups in the report. Merge only if the user explicitly asked to merge in this request. Skip releases, deploys, store uploads, and paid sign-ups. "Nothing worth shipping" is a valid result.
 - **PR quality:** behavior stays the same unless the PR is a labeled bug fix. A PR is finished when the repo's own checks pass, CI is green, and review comments are answered, or the report says why not.
 - **PR header:** start each PR description with the job's label line (when defined in its reference), followed by the measured win size and risk (`high`, `medium`, or `low`).
