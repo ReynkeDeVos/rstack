@@ -1,7 +1,5 @@
 # Repository jobs
 
-Covers `ci` and `backlog`.
-
 ## `ci`
 
 1. Baseline current CI pipeline wall times, job breakdowns, and 30-day runner usage from workflow runs.
