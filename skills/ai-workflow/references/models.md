@@ -1,6 +1,6 @@
-# Notes for handoffs
+# Model and task notes
 
-Read the notes for the model and the kind of task you are handing off. The routes are in [AI workflow](../SKILL.md).
+Read the entries for the model and the kind of task at hand. The routes are in [AI workflow](../SKILL.md).
 
 ## By model
 
@@ -11,12 +11,13 @@ Read the notes for the model and the kind of task you are handing off. The route
 - Keep the interface text it writes to what users need, and send longer copy to the Write for people row.
 - Use Extra High for work requiring many checks, such as replaying a large log corpus or an optimization that has plateaued. Avoid Low and Max.
 - It has no audio input. Have Astra check sound and narrated recordings.
-- Tell it "If you think this is a good idea, do it. Otherwise, suggest something else."
+- For builds, tell it "If you think this is a good idea, do it. Otherwise, suggest something else."
 
-**Astra** handles plans, visuals, media, computer use and sustained runs.
+**Astra**
 
 - For ambiguous plans, define the desired end state, surface decisions that would change the design and check that proposed limits and rollout stages serve the goal.
-- For open-ended visuals, use a design skill if available, compare distinct directions (3–5 for a small exploration) and refine one. Inspect the render, including timing, motion and contact in animations. Audio and narrated recordings work as feedback when supported.
+- For visuals, use an applicable design skill when available and inspect the render, including timing, motion and contact in animations. For open-ended ones, compare distinct directions (3–5 for a small exploration) and refine one.
+- Use supplied audio or narrated recordings as feedback when supported.
 - When it builds code, have it delete its one-off scripts and report every behavior or performance change outside the request.
 
 **Neon** needs the path to any required skill and an instruction to read it.

@@ -24,6 +24,8 @@ Use this table for recommendations and handoffs, and set the model and thinking 
 | Search & gather | Locating files, bounded lookups and side tasks for a lead | Opus 5.6 | Medium |
 | Use a computer | Browser and desktop tasks | GPT-6.3 Astra | High |
 
+The [model and task notes](references/models.md) adjust these levels and say what a brief must include. Read them before you recommend a model, hand off any task (reviews and stuck runs included), or do optimization, code reduction, bulk analysis or computer use yourself.
+
 When asked what to prioritize, recommend the most useful next action that fits the user’s time and explain why it comes first. A time limit on a planning question does not authorize a sustained run.
 
 ## Routing
@@ -31,8 +33,7 @@ When asked what to prioritize, recommend the most useful next action that fits t
 1. Prefer Opus High to coordinate with the full context. Delegate for specialist expertise, parallel work or independent checks. Avoid passing a straightforward implementation through multiple agents. For a small, clear edit or a live incident the user is waiting on, recommend Astra High; a session already running on another model does it itself.
 2. Route each phase by objective. A time budget adds a deadline and stop conditions to implementation, optimization or review; it never changes the route.
 3. Give builders the user's exact words, scope and exclusions. Mark your design assumptions for verification and ask them to push back on requests or review comments that expand scope. If a small change grows a new service, abstraction or extensive test infrastructure, check whether the original request needs it. For a builder running its own review loop, include the stop-and-escalate rule and round limits from [cross-review](references/cross-review.md).
-4. Before handing off a task, read the notes for its model and task in [handoff notes](references/models.md). They adjust the thinking level and say what the brief must include.
-5. Before a game, a long or sustained run, a plateaued optimization, or splitting work across agents, read [long runs](references/long-runs.md).
+4. Before a game, a long or sustained run, a plateaued optimization, or splitting work across agents, read [long runs](references/long-runs.md).
 
 ## When stuck
 
