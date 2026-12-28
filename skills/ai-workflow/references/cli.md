@@ -1,6 +1,6 @@
 # Handoffs outside T3 Code or from Antigravity
 
-Apply the model, effort and fallback rules from [AI workflow](../SKILL.md#settings) to these examples.
+Apply the model, effort and fallback rules from [AI workflow](../SKILL.md) to these examples.
 
 | Model | From Claude Code | From Codex | From Antigravity (`agy`) |
 | --- | --- | --- | --- |

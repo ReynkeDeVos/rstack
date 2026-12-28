@@ -1,6 +1,6 @@
 # Games, long runs and parallel work
 
-Models, levels and step 6 come from [AI workflow](../SKILL.md#routing).
+Models, levels and the rule for stuck runs come from [AI workflow](../SKILL.md).
 
 - **Games.** Have Opus High plan the concept, world, structure and sound, then Astra High build it, since Astra is more consistent with textures, collisions and human figures. If the scenes look sparse, have Opus High polish them. Playtest on a machine with a real GPU and check the frame rate, invisible walls, character models and audio.
 - **Long runs.** Preserve the goal, constraints, verified results, failed approaches and next step. Recheck them against the request after compaction. Keep experiments separate and return decisions to the lead. Use side chats when available to check progress without interrupting the run.
