@@ -11,7 +11,6 @@ Read the entries for the model and the kind of task at hand. The routes are in [
 - Keep the interface text it writes to what users need, and send longer copy to the Write for people row.
 - Use Extra High for work requiring many checks, such as replaying a large log corpus or an optimization that has plateaued. Avoid Low and Max.
 - It has no audio input. Have Astra check sound and narrated recordings.
-- For builds, tell it "If you think this is a good idea, do it. Otherwise, suggest something else."
 
 **Astra**
 
